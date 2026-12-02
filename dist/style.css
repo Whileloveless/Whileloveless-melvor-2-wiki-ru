@@ -163,3 +163,9 @@ h1,h2,h3{font-family:var(--serif);line-height:1.23}h1{font-size:clamp(2rem,4vw,3
   .wiki-article-content .wiki-infobox{float:none;width:100%;max-width:360px;margin:0 0 15px}
   .wiki-article-content th,.wiki-article-content td{padding:8px}
 }
+
+.wiki-analytics-choice{position:fixed;z-index:20;inset:auto 1rem 1rem auto;max-width:min(32rem,calc(100% - 2rem));padding:.85rem 1rem;border:1px solid var(--edge);border-radius:.5rem;background:var(--panel);box-shadow:0 .2rem 1.2rem #0008;font-size:.92rem}
+.wiki-analytics-choice p{margin:0 0 .55rem}
+.wiki-analytics-choice div{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem}
+.wiki-analytics-choice button{padding:.35rem .65rem;border:1px solid var(--gold);border-radius:.35rem;background:var(--bg);color:var(--ink)}
+.wiki-analytics-settings{padding:0;border:0;background:none;color:var(--gold);text-align:left;text-decoration:underline}

@@ -32,6 +32,11 @@ if ((await readdir(output)).length) throw new Error("Каталог вывода
 const scratch = await mkdtemp(join(tmpdir(),"melvor-pages-worker-"));
 const appScript = await readFile(join(inputs,"app.js"));
 const appFilename = "app." + createHash("sha256").update(appScript).digest("hex").slice(0,12) + ".js";
+const {metrikaId} = JSON.parse(await readFile(join(root,"scripts/wiki-analytics.json"),"utf8"));
+if (metrikaId !== null && !/^\d{5,12}$/.test(String(metrikaId))) throw new Error("Некорректный счётчик Метрики");
+const wikiAnalytics = metrikaId && url.origin === "https://whileloveless.github.io" &&
+  base === "/Whileloveless-melvor-2-wiki-ru" ?
+  '<script defer src="' + base + '/wiki-analytics.js" data-metrika-id="' + metrikaId + '"></script>\n' : "";
 const sourceArt = "https://melvor2wiki.github.io/";
 const types = {items:"Item",skills:"Skill",monsters:"Enemy",quests:"Quest",dungeons:"Dungeon"};
 const pageable = new Set(["catalog",...Object.keys(types)]);
@@ -85,7 +90,7 @@ function rewriteHtml(original,{home=false,missing=false}={}) {
   body = body.replace(/(<meta property="og:(?:url|image)" content=")([^"]+)(")/g,
     (_, prefix, value, suffix) => prefix + escapeHtml(rewriteUrl(value)) + suffix);
   const config = '<script src="' + escapeHtml(base + "/site-config.js") + '"></script>\n';
-  body = body.replace("<head>","<head>\n" + (home ? verification : "") + config);
+  body = body.replace("<head>","<head>\n" + (home ? verification : "") + config + (missing ? "" : wikiAnalytics));
   body = body.replace(/<a id="suggestion-signin"[^>]*>[^<]*<\/a>\n?/,"");
   if (missing) body = body.replace('<main id="main">','<main id="main" data-static-not-found>');
   return body;
