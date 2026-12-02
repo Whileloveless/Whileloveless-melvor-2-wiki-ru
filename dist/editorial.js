@@ -4,13 +4,15 @@ const wikiEditorial = (() => {
   const launch = ["Что вошло в ранний доступ", "https://news.melvoridle.com/steam-early-access-launch-what-you-need-to-know/"];
   const launchPatch = ["Изменения к запуску раннего доступа", "https://news.melvoridle.com/early-access-patch-notes/"];
   const currentPatch = ["Патч 0.11.7-alpha", "https://news.melvoridle.com/game-update-v0-11-7-alpha/"];
+  const patch118 = ["Официальные примечания к 0.11.8-alpha", "https://news.melvoridle.com/game-update-v0-11-8-alpha/"];
+  const roadmap = ["Официальная дорожная карта раннего доступа", "https://news.melvoridle.com/early-access-roadmap/"];
   const game = ["Описание механик в Steam", "https://store.steampowered.com/app/3218350/Melvor_Idle_2_A_RuneScape_Adventure/"];
   const guilds = ["О гильдиях мастерства", "https://news.melvoridle.com/what-weve-been-up-to-with-melvor-idle-2/"];
   const dataSource = ["Англоязычный справочник по игровым данным", "https://melvor2wiki.github.io/"];
   const publisher = ["Анонс выхода от Jagex", "https://www.jagex.com/news/melvor-idle-2-a-runescape-adventure-is-available-now-on-pc-in-steam-early-access"];
-  const release = { date: "2026-11-25", displayDate: "25 ноября 2026", version: "0.11.7-alpha" };
+  const release = { date: "2026-12-02", displayDate: "2 декабря 2026", version: "0.11.8-alpha", guide: "patch-0-11-8" };
   const title = "Melvor Idle 2 — вики на русском";
-  const description = "Гайды по Melvor Idle 2, каталог предметов, навыков и заданий, калькуляторы прокачки и выпадения добычи.";
+  const description = "Гайды по Melvor Idle 2, каталог предметов, навыков и заданий, калькуляторы AFK-боя и золота в час.";
 
   const guides = {
     start: {
@@ -172,9 +174,30 @@ const wikiEditorial = (() => {
         ["Разбор патча", "guides", "updates"]],
       sources: [launch, currentPatch]
     },
+    "patch-0-11-8": {
+      name: "Патч 0.11.8-alpha: добыча, молитва и астрология",
+      subtitle: "Разбор обновления Melvor Idle 2 от 2 декабря 2026: благословенные ядра, фарм ранних предметов и быстрый повтор боя.",
+      sections: [
+        ["Где теперь получать очки молитвы",
+          "Благословенные ядра (Blessed Cores) и благословенные железные ядра (Blessed Iron Cores) теперь можно сжигать в навыке разведения огня. Это даёт очки молитвы и расплавленное стекло. Перед фармом проверьте требования рецепта к разведению огня и кузнечному делу."],
+        ["Как повторить бой или кражу",
+          "Из истории боевой добычи теперь можно запустить бой с уже встреченным противником. Из истории добычи воровства можно повторить действие и сразу перейти в нужную локацию. Магазин по умолчанию сортирует навыки в порядке классической боковой панели; алфавитный порядок можно вернуть в настройках."],
+        ["Какие ранние предметы проще добыть",
+          "Для Toxic Razor и Toxic Moth 55% — шанс броска добычи монстра, а не шанс выпадения конкретного предмета за убийство. Шанс получить соответствующий ятаган или жезл вырос на 37% относительно прежнего. На улучшение Rainbow Staff теперь нужен один Rainbow Slime вместо двух.",
+          "Числа в карточках и калькуляторах берутся из отдельного снимка данных. Его соответствие 0.11.8-alpha пока не подтверждено, поэтому сверяйте точные значения с игрой."],
+        ["Как посмотреть прогресс астрологии",
+          "На картах созвездий видно, какие большие и малые узлы уже открыты. Зелёная метка в списке показывает, что в созвездии доступен узел. Миниатюры карт можно скрыть, если нужен более компактный список."],
+        ["Какие ошибки исправили",
+          "Задание второго акта теперь засчитывает первую добычу при первой попытке. Исправлен учёт Fortune при расчёте добычи воровства. По данным разработчиков, расход видеопамяти снижён ещё на 33% относительно предыдущей сборки."]
+      ],
+      links: [["Все обновления и дорожная карта", "guides", "updates"], ["Астрология", "guides", "astrology"],
+        ["Сюжетные задания", "guides", "quests"], ["Калькулятор AFK-боя", "article", "#/idle"],
+        ["Калькулятор золота в час", "article", "#/money"]],
+      sources: [patch118]
+    },
     updates: {
       name: "Обновления Melvor Idle 2",
-      subtitle: "Изменения раннего доступа и патча 0.11.7-alpha от 25 ноября 2026 года.",
+      subtitle: "Патчи 0.11.8-alpha и 0.11.7-alpha, планы на мобильную версию и релиз 1.0 в 2027 году.",
       sections: [
         ["Как теперь смотреть характеристики предметов",
           "Удерживайте Shift, чтобы развернуть характеристики предмета. Клавиша Q переключает комплект для сравнения. Чтобы характеристики были видны постоянно, включите Always show Item Stats в настройках интерфейса."],
@@ -191,7 +214,7 @@ const wikiEditorial = (() => {
       ],
       links: [["Подготовка к бою", "guides", "combat"], ["Ловкость", "guides", "agility"], ["Зельеварение", "guides", "herblore"],
         ["Земледелие", "skills", "Farming"], ["Воровство", "skills", "Thieving"]],
-      sources: [currentPatch, launchPatch, launch, publisher]
+      sources: [patch118, roadmap, currentPatch, launchPatch, launch, publisher]
     }
   };
 
@@ -199,7 +222,7 @@ const wikiEditorial = (() => {
     ["Первые шаги", ["start", "combat", "quests"]],
     ["Развитие персонажа", ["progress", "mastery", "gold"]],
     ["Навыки раннего доступа", ["astrology", "herblore", "agility"]],
-    ["Версии игры", ["updates"]]
+    ["Версии игры", ["patch-0-11-8", "updates"]]
   ];
 
   const references = [
@@ -246,14 +269,15 @@ const wikiEditorial = (() => {
   function home(path) {
     return '<section class="wiki-cover"><div class="wiki-cover-copy"><h1>' + title + '</h1><p>' +
       description + '</p><div class="wiki-cover-actions"><a class="button" href="' + path("guides", "start") +
-      '">С чего начать</a>' + link(path("catalog"), "Открыть каталог") + '</div></div></section>' +
+      '">С чего начать</a>' + link(path("catalog"), "Открыть каталог") +
+      link(path("article", "#/idle"), "AFK-бой") + link(path("article", "#/money"), "Золото в час") + '</div></div></section>' +
       '<div class="wiki-home-columns"><section class="wiki-home-section"><h2>Руководства</h2>' +
       guideGroup(path, ["start", "quests", "progress", "combat"]) +
       '<p class="wiki-home-more">' + link(path("guides"), "Все руководства") + '</p></section>' +
       '<section class="wiki-home-section wiki-patch"><p class="wiki-patch-date">' + releaseDate() + '</p>' +
-      '<h2>' + link(path("guides", "updates"), "Патч " + release.version) + '</h2>' +
-      '<p>Характеристики предметов теперь открываются по Shift. В подсказках появились бонусы наборов, а магазин меток ловкости разделён по навыкам.</p>' +
-      '<p class="wiki-home-more">' + link(path("guides", "updates"), "Что изменилось") + '</p></section></div>' +
+      '<h2>' + link(path("guides", release.guide), "Патч " + release.version) + '</h2>' +
+      '<p>Благословенные ядра дают очки молитвы, часть ранней добычи стала доступнее, а бой можно повторить прямо из истории.</p>' +
+      '<p class="wiki-home-more">' + link(path("guides", release.guide), "Что изменилось") + '</p></section></div>' +
       '<section class="wiki-home-section"><h2>Справочник</h2><ul class="wiki-reference">' +
       references.map(([group, label, copy]) => '<li>' + link(path(group), label) + '<p>' + copy + '</p></li>').join("") +
       '</ul><p class="wiki-home-more">' + link(path("article", "#/famiglie"), "Справочник игровых данных") + '</p></section>' +
@@ -283,7 +307,12 @@ const wikiEditorial = (() => {
   function guideBody(path, id) {
     const {sections, links, sources} = guides[id];
     const sectionLink = (label, index) => link("#part-" + (index + 1), label);
-    return (id === "updates" ? '<p class="wiki-patch-date">' + releaseDate() + '</p>' : "") +
+    const dated = id === release.guide ? '<p class="wiki-patch-date">' + releaseDate() + '</p>' : "";
+    const history = id === "updates" ? '<section class="guide-section"><h2>Последний патч и планы</h2><p>' + releaseDate() +
+      ': ' + guideLink(path, release.guide) + '.</p><p>В ' + link(roadmap[1], "ноябрьской дорожной карте") +
+      ' разработчики наметили выход на iOS и Android на I квартал 2027 года, а релиз 1.0 на IV квартал. Это ориентиры, не обещанные сроки.</p>' +
+      '<h2>Патч 0.11.7-alpha и старт раннего доступа</h2><p class="wiki-patch-date"><time datetime="2026-11-25">25 ноября 2026</time></p></section>' : "";
+    return dated + history +
       '<nav class="guide-toc" aria-label="Содержание"><strong>Содержание</strong><ol>' +
       sections.map(([label], index) => '<li>' + sectionLink(label, index) + '</li>').join("") + '</ol></nav>' +
       sections.map(([label, ...paragraphs], index) => '<section class="guide-section"><h2 id="part-' +

@@ -53,8 +53,19 @@ function seoHtml(request,url,{ title,description,body,canonical,key,indexable=tr
   const shell = assets["/index.html"][1];
   const name = canonical === "/" ? title : title + " — Melvor Idle 2 Вики";
   const tags = canonical ? '<link rel="canonical" href="' + seoEscape(url.origin + canonical) + '">\n' : "";
-  const metadata = tags + (indexable ? "" : '<meta name="robots" content="noindex, follow">\n');
+  const social = indexable && canonical ? Object.entries({
+    "og:type": "website",
+    "og:locale": "ru_RU",
+    "og:site_name": "Melvor Idle 2 Вики",
+    "og:title": name,
+    "og:description": description,
+    "og:url": url.origin + canonical,
+    "og:image": url.origin + "/hero.webp",
+  }).map(([property,value]) =>
+    '<meta property="' + property + '" content="' + seoEscape(value) + '">\n').join("") : "";
+  const metadata = tags + social + (indexable ? "" : '<meta name="robots" content="noindex, follow">\n');
   const html = seoRewriteLinks(shell)
+    .replace('<link rel="preload" as="image" href="/hero.webp">\n', canonical === "/" ? '$&' : "")
     .replace(/<title>[^<]*<\/title>/,() => "<title>" + seoEscape(name) + "</title>")
     .replace(/<meta name="description"[^>]*>/, () => '<meta name="description" content="' + seoEscape(description) + '">')
     .replace("</head>",metadata + "</head>")

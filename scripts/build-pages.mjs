@@ -82,6 +82,8 @@ function rewriteHtml(original,{home=false,missing=false}={}) {
     const rewritten = rewriteUrl(value);
     return rewritten === value ? match : key + '="' + escapeHtml(rewritten) + '"';
   });
+  body = body.replace(/(<meta property="og:(?:url|image)" content=")([^"]+)(")/g,
+    (_, prefix, value, suffix) => prefix + escapeHtml(rewriteUrl(value)) + suffix);
   const config = '<script src="' + escapeHtml(base + "/site-config.js") + '"></script>\n';
   body = body.replace("<head>","<head>\n" + (home ? verification : "") + config);
   body = body.replace(/<a id="suggestion-signin"[^>]*>[^<]*<\/a>\n?/,"");

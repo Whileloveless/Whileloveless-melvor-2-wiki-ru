@@ -42,6 +42,18 @@ test("SSR home and category pages have real Russian content and page links", asy
   assert.equal(new Set([...mainBody(listing).matchAll(/href="(\/wiki\/items\/[^"]+)"/g)].map(x=>x[1])).size,30);
 });
 
+test("share metadata uses page-specific titles and canonical addresses", async () => {
+  const [, home] = await fetchHtml("/");
+  assert.match(home, /<link rel="preload" as="image" href="\/hero.webp">/);
+  const [, article] = await fetchHtml("/wiki/items/Shrimp");
+  assert.doesNotMatch(article, /<link rel="preload" as="image" href="\/hero.webp">/);
+  assert.match(article, /<meta property="og:title" content="Креветка — Melvor Idle 2 Вики">/);
+  assert.match(article, /<meta property="og:url" content="https:\/\/melvor.example\/wiki\/items\/Shrimp">/);
+  assert.match(article, /<meta property="og:image" content="https:\/\/melvor.example\/hero.webp">/);
+  const [, search] = await fetchHtml("/wiki/search?q=Shrimp");
+  assert.doesNotMatch(search, /property="og:/);
+});
+
 test("beginner guide answers how to unlock combat in the static HTML", async () => {
   const [page, html] = await fetchHtml("/wiki/guides/start");
   assert.equal(page.status,200);
