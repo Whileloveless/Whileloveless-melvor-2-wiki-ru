@@ -79,6 +79,11 @@ test("editorial guides, patch notes and item tips are accessible without JavaScr
     assert.match(html, /https:\/\/news\.melvoridle\.com\//, route);
     assert.ok([...html.matchAll(/<h2 id="/g)].length >= 4, route);
   }
+  const gold = await file("wiki/guides/gold/index.html");
+  assert.ok(home.includes('href="' + base + '/wiki/guides/gold/"'));
+  assert.match(gold, /<caption>Базовый доход от продажи добычи<\/caption>/);
+  assert.ok(gold.includes('href="' + base + '/wiki/article/~23~2Fmoney/"'));
+  assert.ok(gold.includes('href="' + base + '/wiki/article/FishingRecipe~2FMelvorBase~3APebbleBank/"'));
   const update = await file("wiki/guides/updates/index.html");
   assert.match(update, /game-update-v0-11-7-alpha/);
   const latest = await file("wiki/guides/patch-0-11-8/index.html");
