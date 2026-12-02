@@ -67,12 +67,13 @@
     panel.className = "wiki-analytics-choice";
     panel.setAttribute("aria-label","Настройки аналитики");
     const text = document.createElement("p");
-    text.textContent = "Если разрешите, Яндекс Метрика будет считать просмотры и источники переходов. Запись действий и реклама отключены. Выбор можно изменить внизу страницы.";
+    text.textContent = "Разрешить Яндекс Метрике считать просмотры и источники переходов? ";
     const privacy = document.createElement("a");
     privacy.href = "https://yandex.ru/legal/confidential/";
     privacy.textContent = "Политика Яндекса";
+    text.append(privacy);
     const actions = document.createElement("div");
-    actions.append(button("Без аналитики",() => choose("off")),button("Разрешить аналитику",() => choose("on")),privacy);
+    actions.append(button("Отказаться",() => choose("off")),button("Разрешить",() => choose("on")));
     panel.append(text,actions);
     document.body.append(panel);
   }

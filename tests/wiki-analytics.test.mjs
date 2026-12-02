@@ -29,13 +29,13 @@ test("does not contact analytics until the visitor chooses to allow it", () => {
   const b = browser();
   assert.equal(b.elements.filter(el => el.loaded).length,0);
   assert.equal(b.ctx.ym,undefined);
-  b.button("Без аналитики").click();
+  b.button("Отказаться").click();
   assert.equal(b.elements.filter(el => el.loaded).length,0);
   assert.deepEqual(Object.values(b.interactions),["off"]);
 });
 test("consent sends only a sanitized page and origin; the visitor can revoke it", () => {
   const b = browser();
-  b.button("Разрешить аналитику").click();
+  b.button("Разрешить").click();
   assert.equal(b.elements.filter(el => el.loaded).length,1);
   const queue = b.ctx.ym.a;
   const init = queue[0][2];
@@ -46,10 +46,20 @@ test("consent sends only a sanitized page and origin; the visitor can revoke it"
   assert.equal(queue[1][2],url.split("?")[0]);
   assert.equal(queue[1][3].referer,"https://steamcommunity.com/");
   b.button("Настройки аналитики").click();
-  b.elements.findLast(el => el.tag === "button" && el.textContent === "Без аналитики").click();
+  b.elements.findLast(el => el.tag === "button" && el.textContent === "Отказаться").click();
   assert.equal(b.ctx.disableYaCounter12345678,true);
 });
 test("a previous yes counts the next page, but the root blog never loads a tag", () => {
   assert.equal(browser({previous:"on"}).elements.filter(el => el.loaded).length,1);
   assert.equal(browser({previous:"on",path:"https://whileloveless.github.io/"}).elements.length,0);
+});
+
+test("the compact prompt names Yandex, keeps two clear choices and links to privacy", () => {
+  const b = browser();
+  const panel = b.elements.find(el => el.className === "wiki-analytics-choice");
+  const [copy, actions] = panel.children;
+  assert.ok(copy.textContent.length <= 95);
+  assert.match(copy.textContent, /Яндекс Метрике.*просмотры и источники переходов/);
+  assert.equal(copy.children[0].href, "https://yandex.ru/legal/confidential/");
+  assert.deepEqual(actions.children.map(el => el.textContent), ["Отказаться", "Разрешить"]);
 });
