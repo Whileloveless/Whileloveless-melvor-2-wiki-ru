@@ -111,7 +111,8 @@ async function writePage(worker,route) {
 }
 
 try {
-  execFileSync(python,["scripts/build-worker.py",scratch],{cwd:root,stdio:"inherit"});
+  const articleArchives = join(scratch,"article-archives");
+  execFileSync(python,["scripts/build-worker.py",scratch,articleArchives],{cwd:root,stdio:"inherit"});
   const {default:worker} = await import(pathToFileURL(join(scratch,"dist/server/index.js")));
   const originalSitemap = await worker.fetch(new Request(url.origin + "/sitemap.xml"),{});
   if (!originalSitemap.ok) throw new Error("Не удалось прочитать карту статей");
@@ -119,7 +120,7 @@ try {
     .map(match=>new URL(literal(match[1])).pathname);
   if (!routes.length) throw new Error("Карта статей пуста");
 
-  const snapshot = JSON.parse(gunzipSync(await readFile(join(inputs,"article-index.json.gz"))));
+  const snapshot = JSON.parse(gunzipSync(await readFile(join(articleArchives,"article-index.json.gz"))));
   const typeCounts = new Map();
   for (const [, ,kind] of Object.values(snapshot)) typeCounts.set(kind,(typeCounts.get(kind) || 0) + 1);
   for (const section of pageable) {
@@ -136,7 +137,8 @@ try {
       const css = await readFile(join(inputs,file.name),"utf8");
       await writeFile(destination,css.replace(/url\((['"]?)\/(?!\/)/g,"url($1" + base + "/"));
     } else {
-      await copyFile(join(inputs,file.name),destination);
+      const directory = /^article-.*\.json\.gz$/.test(file.name) ? articleArchives : inputs;
+      await copyFile(join(directory,file.name),destination);
     }
   }
 

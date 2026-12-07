@@ -3,6 +3,7 @@ import {createHash} from "node:crypto";
 import {readFile,stat} from "node:fs/promises";
 import path from "node:path";
 import {test} from "node:test";
+import {gunzipSync} from "node:zlib";
 
 const siteRoot=path.resolve(process.argv[2] || "_site");
 const baseUrl=new URL(process.argv[3] || "https://whileloveless.github.io/melvor-2-wiki-ru/");
@@ -115,4 +116,26 @@ test("the expanded catalog and calculators are linked and included in the sitema
   assert.ok(sitemap.includes("<loc>" + canonical(plot) + "</loc>"));
   assert.match(await file(plot.slice(1) + "index.html"),/<h1>Грядка 1<\/h1>/);
   assert.ok((await stat(path.join(siteRoot,"wiki-tools-data.json.gz"))).size > 0);
+});
+
+test("Russian translation fixes agree in article HTML and the browser search index", async () => {
+  const cases = [
+    ["Item/MelvorBase:MysticFireStaff", "wiki/items/MysticFireStaff", "Mystic Fire Staff", "Мистический огненный посох"],
+    ["RecipeSubcategory/MelvorBase:RunecraftingPotion", "wiki/article/RecipeSubcategory~2FMelvorBase~3ARunecraftingPotion", "Runecrafting Potion", "Зелье изготовления рун"],
+    ["ShopPurchase/MelvorBase:SteelFirePit", "wiki/article/ShopPurchase~2FMelvorBase~3ASteelFirePit", "Steel Fire Pit", "Стальное кострище"],
+    ["ToolbeltSlot/MelvorBase:FiremakingGloves", "wiki/article/ToolbeltSlot~2FMelvorBase~3AFiremakingGloves", "Firemaking Gloves", "Перчатки для разведения огня"]
+  ];
+  const archive = async name => JSON.parse(gunzipSync(await readFile(path.join(siteRoot,name))));
+  const index = await archive("article-index.json.gz");
+  const glossary = /Позиция для бега|пожарная яма|пожаротушен|Пожарный Штаб|пожарная руна/i;
+  assert.ok(!Object.values(index).some(([title]) => glossary.test(title)));
+  for (const [id, route, original, translated] of cases) {
+    const [ru, en, , pack] = index[id];
+    assert.equal(ru, translated);
+    assert.equal(en, original);
+    assert.ok((await file(route + "/index.html")).includes("<h1>" + translated + "</h1>"));
+    const articles = await archive("article-" + String(pack).padStart(3,"0") + ".json.gz");
+    assert.ok(articles[id][0].includes(translated));
+    assert.ok(!glossary.test(articles[id][0]));
+  }
 });

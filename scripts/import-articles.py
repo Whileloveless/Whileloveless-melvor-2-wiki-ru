@@ -10,6 +10,8 @@ from urllib.parse import parse_qs, quote, urlsplit
 
 from lxml import etree, html
 
+from translation_fixes import GLOSSARY
+
 SOURCE = "https://melvor2wiki.github.io/"
 BASE_SECTIONS = {"Item": "items", "Skill": "skills", "Enemy": "monsters",
                  "Quest": "quests", "Dungeon": "dungeons"}
@@ -187,6 +189,7 @@ def main():
             translations.update(values)
     for glossary in args.glossary:
         translations.update(json.loads(glossary.read_text(encoding="utf-8")))
+    translations.update(GLOSSARY)
     if args.corpus and not args.translations:
         corpus = Counter()
         for record in cards.values():

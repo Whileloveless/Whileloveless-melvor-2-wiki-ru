@@ -6,8 +6,13 @@ import shutil
 import sys
 from pathlib import Path
 
+from translation_fixes import fix_article_archive
+
 root = Path(__file__).resolve().parent.parent
 output = Path(sys.argv[1])
+article_output = Path(sys.argv[2]) if len(sys.argv) > 2 else None
+if article_output is not None:
+    article_output.mkdir(parents=True, exist_ok=True)
 assets = {}
 for file in sorted((root / "dist").iterdir()):
     mime = {
@@ -21,6 +26,10 @@ for file in sorted((root / "dist").iterdir()):
         continue
     binary = file.suffix in {".webp", ".gz"}
     raw = file.read_bytes()
+    if file.name.startswith("article-") and file.suffix == ".gz":
+        raw = fix_article_archive(raw)
+        if article_output is not None:
+            (article_output / file.name).write_bytes(raw)
     content = base64.b64encode(raw).decode("ascii") if binary else raw.decode("utf-8")
     etag = '"' + hashlib.sha256(raw).hexdigest()[:32] + '"'
     assets["/" + file.name] = [mime, content, binary, etag]
