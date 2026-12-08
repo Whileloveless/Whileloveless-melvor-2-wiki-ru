@@ -139,3 +139,18 @@ test("Russian translation fixes agree in article HTML and the browser search ind
     assert.ok(!glossary.test(articles[id][0]));
   }
 });
+
+test("Rainbow Staff uses one slime in the recipe and ingredient card", async () => {
+  const recipe = await file("wiki/article/ItemUpgrade~2FMelvorBase~3ARainbowStaff/index.html");
+  const ingredient = await file("wiki/items/RainbowSlime/index.html");
+  const staff = await file("wiki/items/RainbowStaff/index.html");
+  const useRow = (ingredient.match(/<tr\b[^>]*>.*?<\/tr>/gs) || []).find(row => row.includes("ARainbowStaff"));
+  assert.ok(useRow, "reverse recipe row");
+  assert.doesNotMatch(recipe, /×2/);
+  assert.equal((recipe.match(/×1<\/span>/g) || []).length, 2);
+  assert.match(useRow, /×1<\/span>/);
+  assert.doesNotMatch(useRow, /×2/);
+  assert.match(ingredient, /×8<\/span>/, "unrelated slime forest cost is unchanged");
+  assert.match(staff, /потратив одну единицу радужного слизня/);
+  assert.ok(staff.includes('href="' + base + '/wiki/guides/patch-0-11-8/"'));
+});
