@@ -154,3 +154,20 @@ test("Rainbow Staff uses one slime in the recipe and ingredient card", async () 
   assert.match(staff, /потратив одну единицу радужного слизня/);
   assert.ok(staff.includes('href="' + base + '/wiki/guides/patch-0-11-8/"'));
 });
+
+test("the updated Royal Bee Ring cost agrees across all supplier cards", async () => {
+  const matchCost = /Королевский мед<\/a><span class="quantity"> ?(?:<\/span><\/span> <span class="quantity">)?×([0-9]+)<\/span>/g;
+  const cases = [
+    ["wiki/article/ItemUpgrade~2FMelvorBase~3ARoyalBeeRing/", ["2", "2"]],
+    ["wiki/items/RoyalHoney/", ["25", "2"]],
+    ["wiki/items/SilverRubyRing/", ["2"]],
+    ["wiki/article/ArtisanRecipe~2FMelvorBase~3ASilverRubyRing/", ["2"]],
+  ];
+  for (const [route, amounts] of cases) {
+    const html = await file(route + "index.html");
+    assert.deepEqual([...html.matchAll(matchCost)].map(m => m[1]), amounts, route);
+  }
+  const item = await file("wiki/items/RoyalBeeRing/index.html");
+  assert.match(item, /две единицы королевского мёда/);
+  assert.ok(item.includes('href="' + base + '/wiki/guides/patch-0-11-8/"'));
+});
