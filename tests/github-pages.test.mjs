@@ -171,3 +171,16 @@ test("the updated Royal Bee Ring cost agrees across all supplier cards", async (
   assert.match(item, /две единицы королевского мёда/);
   assert.ok(item.includes('href="' + base + '/wiki/guides/patch-0-11-8/"'));
 });
+
+test("the restored Attack guild task is documented on the skill, item and patch pages", async () => {
+  const skill = await file("wiki/skills/Attack/index.html");
+  const item = await file("wiki/items/DracolithRavagerAmulet/index.html");
+  const patch = await file("wiki/guides/patch-0-11-8/index.html");
+  for (const html of [skill, item, patch]) {
+    assert.match(html, /в гильдии Атаки снова доступно задание/i);
+    assert.match(html, /надеть амулет Dracolith Ravager/i);
+  }
+  assert.ok(patch.includes('href="' + base + '/wiki/skills/Attack/"'));
+  assert.ok(patch.includes('href="' + base + '/wiki/items/DracolithRavagerAmulet/"'));
+  assert.ok(patch.includes('https://news.melvoridle.com/game-update-v0-11-8-alpha/'));
+});

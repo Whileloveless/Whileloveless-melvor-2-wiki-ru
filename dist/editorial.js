@@ -5,6 +5,7 @@ const wikiEditorial = (() => {
   const launchPatch = ["Изменения к запуску раннего доступа", "https://news.melvoridle.com/early-access-patch-notes/"];
   const currentPatch = ["Патч 0.11.7-alpha", "https://news.melvoridle.com/game-update-v0-11-7-alpha/"];
   const patch118 = ["Официальные примечания к 0.11.8-alpha", "https://news.melvoridle.com/game-update-v0-11-8-alpha/"];
+  const ravagerTask = "В 0.11.8-alpha в гильдии Атаки снова доступно задание: надеть амулет Dracolith Ravager. Просто изготовить амулет недостаточно: его нужно экипировать.";
   const roadmap = ["Официальная дорожная карта раннего доступа", "https://news.melvoridle.com/early-access-roadmap/"];
   const game = ["Описание механик в Steam", "https://store.steampowered.com/app/3218350/Melvor_Idle_2_A_RuneScape_Adventure/"];
   const guilds = ["О гильдиях мастерства", "https://news.melvoridle.com/what-weve-been-up-to-with-melvor-idle-2/"];
@@ -223,13 +224,15 @@ const wikiEditorial = (() => {
         ["Как посмотреть прогресс астрологии",
           "На картах созвездий видно, какие большие и малые узлы уже открыты. Зелёная метка в списке показывает, что в созвездии доступен узел. Миниатюры карт можно скрыть, если нужен более компактный список."],
         ["Какие ошибки исправили",
-          "Задание второго акта теперь засчитывает первую добычу при первой попытке. Исправлен учёт Fortune при расчёте добычи воровства. По данным разработчиков, расход видеопамяти снижён ещё на 33% относительно предыдущей сборки."]
+          "Задание второго акта теперь засчитывает первую добычу при первой попытке. Исправлен учёт Fortune при расчёте добычи воровства. По данным разработчиков, расход видеопамяти снижён ещё на 33% относительно предыдущей сборки.",
+          ravagerTask]
       ],
       links: [["Все обновления и дорожная карта", "guides", "updates"], ["Астрология", "guides", "astrology"],
         ["Сюжетные задания", "guides", "quests"], ["Подготовка к бою и ранние сундуки", "guides", "combat"],
         ["Калькулятор AFK-боя", "article", "#/idle"],
         ["Калькулятор золота в час", "article", "#/money"],
-        ["Благословенное ядро", "items", "BlessedCore"], ["Благословенное железное ядро", "items", "BlessedIronCore"]],
+        ["Благословенное ядро", "items", "BlessedCore"], ["Благословенное железное ядро", "items", "BlessedIronCore"],
+        ["Навык «Атака»", "skills", "Attack"], ["Амулет Dracolith Ravager", "items", "DracolithRavagerAmulet"]],
       sources: [patch118, ["Данные рецептов из сборки Steam 27079290", "https://github.com/melvor2wiki/melvor2wiki.github.io/blob/main/release/game-27079290.zip"]]
     },
     updates: {
@@ -272,6 +275,10 @@ const wikiEditorial = (() => {
   ];
 
   const articleNotes = {
+    "Skill/MelvorBase:Attack": ["Задание гильдии Атаки в 0.11.8-alpha",
+      ravagerTask, "Официальное исправление в разборе патча", "patch-0-11-8"],
+    "Item/MelvorBase:DracolithRavagerAmulet": ["Для чего нужен амулет в гильдии",
+      ravagerTask, "Официальное исправление в разборе патча", "patch-0-11-8"],
     "Item/MelvorBase:BlessedCore": ["Зачем нужно благословенное ядро",
       "В 0.11.8-alpha для сжигания нужен 72-й уровень разведения огня и кузнечного дела. Одно ядро даёт 320 очков молитвы и 20 единиц расплавленного стекла за 12 секунд без бонусов.",
       "Источники ядер и изменения патча", "patch-0-11-8"],
