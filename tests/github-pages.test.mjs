@@ -99,6 +99,18 @@ test("editorial guides, patch notes and item tips are accessible without JavaScr
   assert.ok(sword.includes('href="' + base + '/wiki/guides/start/"'));
 });
 
+test("Agility training shortcut is documented in both guides and linked to its source", async () => {
+  const skillGuide = await file("wiki/guides/agility/index.html");
+  const patchGuide = await file("wiki/guides/patch-0-11-8/index.html");
+  for (const html of [skillGuide, patchGuide]) {
+    assert.match(html, /нажмите на панель с уровнем нужной техники/);
+    assert.match(html, /игра откроет место её тренировки/);
+    assert.match(html, /https:\/\/news\.melvoridle\.com\/game-update-v0-11-8-alpha\//);
+  }
+  assert.ok(skillGuide.includes('href="' + base + '/wiki/guides/patch-0-11-8/"'));
+  assert.ok(patchGuide.includes('href="' + base + '/wiki/guides/agility/"'));
+});
+
 test("the expanded catalog and calculators are linked and included in the sitemap", async () => {
   const home = await file("index.html");
   const sitemap = await file("sitemap.xml");
