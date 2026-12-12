@@ -111,6 +111,24 @@ test("Agility training shortcut is documented in both guides and linked to its s
   assert.ok(patchGuide.includes('href="' + base + '/wiki/guides/agility/"'));
 });
 
+test("Ivory Athenaeum gear and both keys are documented without moving the Sunken Tower anchor", async () => {
+  const guide = await file("wiki/guides/quests/index.html");
+  const patch = await file("wiki/guides/patch-0-11-8/index.html");
+  const quest = await file("wiki/quests/MQ12/index.html");
+  assert.match(guide, /id="part-6">Как подготовиться к Затонувшей башне/);
+  assert.match(guide, /id="part-7">Почему не открывается The Ivory Athenaeum/);
+  assert.match(guide, /в комплекте навыка «Воровство», а не в боевом наборе/);
+  assert.match(guide, /15 единиц шёлка .Silk, не Spider Silk. и 90 рун тела/);
+  assert.match(guide, /Lower Floors.*Ivory Athenaeum Key.*в том же слоте.*Abyssal Vault Key/);
+  assert.match(guide, /allthings\.how\/melvor-idle-2-ivory-athenaeum\//);
+  assert.match(quest, /<h1>Атене[йи] из слоновой кости<\/h1>/);
+  for (const html of [guide, patch]) {
+    assert.ok(html.includes('href="' + base + '/wiki/quests/MQ12/"'));
+    assert.match(html, /game-update-v0-11-8-alpha/);
+  }
+  assert.match(patch, /для The Ivory Athenaeum нужно надеть квестовое снаряжение/);
+});
+
 test("the expanded catalog and calculators are linked and included in the sitemap", async () => {
   const home = await file("index.html");
   const sitemap = await file("sitemap.xml");
