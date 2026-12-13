@@ -7,6 +7,7 @@ const wikiEditorial = (() => {
   const patch118 = ["Официальные примечания к 0.11.8-alpha", "https://news.melvoridle.com/game-update-v0-11-8-alpha/"];
   const agilityShortcut = "Начиная с 0.11.8-alpha, в разделе «Ловкость» нажмите на панель с уровнем нужной техники: игра откроет место её тренировки.";
   const ravagerTask = "В 0.11.8-alpha в гильдии Атаки снова доступно задание: надеть амулет Dracolith Ravager. Просто изготовить амулет недостаточно: его нужно экипировать.";
+  const minersBootsTask = "В 0.11.8-alpha в гильдию Воровства вернули задание ранга Adept: добыть сапоги шахтёра (Miners Boots) у шахтёра (Miner) в Келтесте. Надевать сапоги для задания не нужно.";
   const roadmap = ["Официальная дорожная карта раннего доступа", "https://news.melvoridle.com/early-access-roadmap/"];
   const game = ["Описание механик в Steam", "https://store.steampowered.com/app/3218350/Melvor_Idle_2_A_RuneScape_Adventure/"];
   const guilds = ["О гильдиях мастерства", "https://news.melvoridle.com/what-weve-been-up-to-with-melvor-idle-2/"];
@@ -233,7 +234,7 @@ const wikiEditorial = (() => {
         ["Как перейти к тренировке техники ловкости", agilityShortcut],
         ["Какие ошибки исправили",
           "Задание второго акта теперь засчитывает первую добычу при первой попытке. Теперь для The Ivory Athenaeum нужно надеть квестовое снаряжение. Исправлен учёт Fortune при расчёте добычи воровства. По данным разработчиков, расход видеопамяти снижён ещё на 33% относительно предыдущей сборки.",
-          ravagerTask]
+          ravagerTask, minersBootsTask]
       ],
       links: [["Все обновления и дорожная карта", "guides", "updates"], ["Астрология", "guides", "astrology"],
         ["Ловкость", "guides", "agility"],
@@ -242,8 +243,9 @@ const wikiEditorial = (() => {
         ["Калькулятор золота в час", "article", "#/money"],
         ["Благословенное ядро", "items", "BlessedCore"], ["Благословенное железное ядро", "items", "BlessedIronCore"],
         ["Навык «Атака»", "skills", "Attack"], ["Амулет Dracolith Ravager", "items", "DracolithRavagerAmulet"],
-        ["The Ivory Athenaeum", "quests", "MQ12"]],
-      sources: [patch118, ["Данные рецептов из сборки Steam 27079290", "https://github.com/melvor2wiki/melvor2wiki.github.io/blob/main/release/game-27079290.zip"]]
+        ["The Ivory Athenaeum", "quests", "MQ12"], ["Навык «Воровство»", "skills", "Thieving"],
+        ["Сапоги шахтёра", "items", "MinersBoots"]],
+      sources: [patch118, ["Данные рецептов и заданий из сборки Steam 27079290", "https://github.com/melvor2wiki/melvor2wiki.github.io/blob/main/release/game-27079290.zip"]]
     },
     updates: {
       name: "Обновления Melvor Idle 2",
@@ -285,6 +287,10 @@ const wikiEditorial = (() => {
   ];
 
   const articleNotes = {
+    "Skill/MelvorBase:Thieving": ["Задание гильдии Воровства в 0.11.8-alpha",
+      minersBootsTask, "Официальное исправление в разборе патча", "patch-0-11-8"],
+    "Item/MelvorBase:MinersBoots": ["Сапоги шахтёра: задание гильдии",
+      minersBootsTask, "Официальное исправление в разборе патча", "patch-0-11-8"],
     "Skill/MelvorBase:Attack": ["Задание гильдии Атаки в 0.11.8-alpha",
       ravagerTask, "Официальное исправление в разборе патча", "patch-0-11-8"],
     "Item/MelvorBase:DracolithRavagerAmulet": ["Для чего нужен амулет в гильдии",

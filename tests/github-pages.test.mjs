@@ -214,3 +214,19 @@ test("the restored Attack guild task is documented on the skill, item and patch 
   assert.ok(patch.includes('href="' + base + '/wiki/items/DracolithRavagerAmulet/"'));
   assert.ok(patch.includes('https://news.melvoridle.com/game-update-v0-11-8-alpha/'));
 });
+
+test("the restored Thieving guild task requires obtaining Miners Boots, not equipping them", async () => {
+  const skill = await file("wiki/skills/Thieving/index.html");
+  const item = await file("wiki/items/MinersBoots/index.html");
+  const patch = await file("wiki/guides/patch-0-11-8/index.html");
+  for (const html of [skill, item, patch]) {
+    assert.match(html, /в гильдию Воровства вернули задание ранга Adept/i);
+    assert.match(html, /добыть сапоги шахтёра \(Miners Boots\) у шахтёра \(Miner\) в Келтесте/i);
+    assert.match(html, /надевать сапоги для задания не нужно/i);
+  }
+  for (const route of ["skills/Thieving", "items/MinersBoots"]) {
+    assert.ok(patch.includes('href="' + base + '/wiki/' + route + '/"'));
+  }
+  assert.match(patch, /game-update-v0-11-8-alpha/);
+  assert.match(patch, /game-27079290\.zip/);
+});
