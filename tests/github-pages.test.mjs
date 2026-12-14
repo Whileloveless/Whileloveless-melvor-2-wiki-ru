@@ -230,3 +230,14 @@ test("the restored Thieving guild task requires obtaining Miners Boots, not equi
   assert.match(patch, /game-update-v0-11-8-alpha/);
   assert.match(patch, /game-27079290\.zip/);
 });
+
+
+test("Cooking's recipe stop condition counts completions in 0.11.8-alpha", async () => {
+  const skill = await file("wiki/skills/Cooking/index.html");
+  const patch = await file("wiki/guides/patch-0-11-8/index.html");
+  for (const html of [skill, patch]) {
+    assert.match(html, /Create X Recipes/);
+    assert.match(html, /считает завершения рецепта, а не количество еды/);
+  }
+  assert.match(patch, /https:\/\/news\.melvoridle\.com\/game-update-v0-11-8-alpha\//);
+});
