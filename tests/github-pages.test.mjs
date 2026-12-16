@@ -68,8 +68,9 @@ test("editorial guides, patch notes and item tips are accessible without JavaScr
   const home = await file("index.html");
   const directory = await file("wiki/guides/index.html");
   const sitemap = await file("sitemap.xml");
-  const guides = ["start", "progress", "combat", "quests", "mastery", "gold", "astrology", "herblore", "agility", "updates", "patch-0-11-8"];
-  assert.match(home, /0\.11\.8-alpha/);
+  const guides = ["start", "progress", "combat", "quests", "mastery", "gold", "astrology", "herblore", "agility", "updates", "patch-0-11-8", "patch-0-11-9"];
+  assert.match(home, /0\.11\.9-alpha/);
+  assert.ok(home.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
   assert.ok(home.includes('href="' + base + '/wiki/guides/start/"'));
   for (const guide of guides) {
     const route = "/wiki/guides/" + guide + "/";
@@ -87,10 +88,17 @@ test("editorial guides, patch notes and item tips are accessible without JavaScr
   assert.ok(gold.includes('href="' + base + '/wiki/article/FishingRecipe~2FMelvorBase~3APebbleBank/"'));
   const update = await file("wiki/guides/updates/index.html");
   assert.match(update, /game-update-v0-11-7-alpha/);
-  const latest = await file("wiki/guides/patch-0-11-8/index.html");
-  assert.match(latest, /<time datetime="2026-12-02">/);
-  assert.match(latest, /game-update-v0-11-8-alpha/);
-  assert.ok(latest.includes('property="og:url" content="' + canonical("/wiki/guides/patch-0-11-8/") + '"'));
+  const latest = await file("wiki/guides/patch-0-11-9/index.html");
+  assert.match(latest, /<time datetime="2026-12-16">/);
+  assert.match(latest, /game-update-v0-11-9-alpha/);
+  assert.match(latest, /одноразовое расширение банка на 50 ячеек/);
+  assert.match(latest, /У старых находок эти сведения не появятся/);
+  assert.ok(latest.includes('property="og:url" content="' + canonical("/wiki/guides/patch-0-11-9/") + '"'));
+  assert.match(update, /для Android уже есть внутренние сборки/i);
+  const oldPatch = await file("wiki/guides/patch-0-11-8/index.html");
+  assert.match(oldPatch, /<time datetime="2026-12-02">/);
+  assert.match(oldPatch, /game-update-v0-11-8-alpha/);
+  assert.ok(oldPatch.includes('property="og:url" content="' + canonical("/wiki/guides/patch-0-11-8/") + '"'));
   const cover = home.split('</section>')[0];
   assert.ok(cover.includes('href="' + base + '/wiki/article/~23~2Fidle/"'));
   assert.ok(cover.includes('href="' + base + '/wiki/article/~23~2Fmoney/"'));

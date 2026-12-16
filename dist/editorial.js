@@ -5,6 +5,9 @@ const wikiEditorial = (() => {
   const launchPatch = ["Изменения к запуску раннего доступа", "https://news.melvoridle.com/early-access-patch-notes/"];
   const currentPatch = ["Патч 0.11.7-alpha", "https://news.melvoridle.com/game-update-v0-11-7-alpha/"];
   const patch118 = ["Официальные примечания к 0.11.8-alpha", "https://news.melvoridle.com/game-update-v0-11-8-alpha/"];
+  const patch119 = ["Официальные примечания к 0.11.9-alpha", "https://news.melvoridle.com/game-update-v0-11-9-alpha/"];
+  const decemberRoadmap = ["О планах на ближайшие обновления, 14 декабря", "https://news.melvoridle.com/what-weve-learned-so-far-in-early-access-and-whats-coming-next/"];
+  const ivoryFix = "В 0.11.9-alpha исправили зависание прогресса после первого шага The Ivory Athenaeum. Это не отменяет требования надеть три предмета в комплект навыка «Воровство».";
   const agilityShortcut = "Начиная с 0.11.8-alpha, в разделе «Ловкость» нажмите на панель с уровнем нужной техники: игра откроет место её тренировки.";
   const ravagerTask = "В 0.11.8-alpha в гильдии Атаки снова доступно задание: надеть амулет Dracolith Ravager. Просто изготовить амулет недостаточно: его нужно экипировать.";
   const minersBootsTask = "В 0.11.8-alpha в гильдию Воровства вернули задание ранга Adept: добыть сапоги шахтёра (Miners Boots) у шахтёра (Miner) в Келтесте. Надевать сапоги для задания не нужно.";
@@ -14,7 +17,8 @@ const wikiEditorial = (() => {
   const guilds = ["О гильдиях мастерства", "https://news.melvoridle.com/what-weve-been-up-to-with-melvor-idle-2/"];
   const dataSource = ["Англоязычный справочник по игровым данным", "https://melvor2wiki.github.io/"];
   const publisher = ["Анонс выхода от Jagex", "https://www.jagex.com/news/melvor-idle-2-a-runescape-adventure-is-available-now-on-pc-in-steam-early-access"];
-  const release = { date: "2026-12-02", displayDate: "2 декабря 2026", version: "0.11.8-alpha", guide: "patch-0-11-8" };
+  const previousRelease = { date: "2026-12-02", displayDate: "2 декабря 2026", version: "0.11.8-alpha", guide: "patch-0-11-8" };
+  const release = { date: "2026-12-16", displayDate: "16 декабря 2026", version: "0.11.9-alpha", guide: "patch-0-11-9" };
   const title = "Melvor Idle 2 — вики на русском";
   const description = "Гайды по Melvor Idle 2, каталог предметов, навыков и заданий, калькуляторы AFK-боя и золота в час.";
 
@@ -100,7 +104,7 @@ const wikiEditorial = (() => {
           "После зелья пройдите оба курса, Fleshbound Passage и Sinew Chasm, каждый в своей цели задания. Затем победите Талма (Talm). Первый бой лучше провести вручную, чтобы оценить расход еды. Требования этапов сверены с карточками; отдельные шансы добычи здесь не приводим."],
         ["Почему не открывается The Ivory Athenaeum",
           "Начиная с 0.11.8-alpha, для доступа к локации недостаточно изготовить капюшон, мантию и штаны Ivory Athenaeum. Наденьте все три вещи в комплекте навыка «Воровство», а не в боевом наборе. На комплект отложите 15 единиц шёлка (Silk, не Spider Silk) и 90 рун тела (Body Rune); рецепты требуют 50-го уровня изготовления рун.",
-          "Для ограбления нижних этажей (Lower Floors) экипируйте ключ Архивариуса (Ivory Athenaeum Key). Позже, чтобы открыть дверь хранилища, замените его в том же слоте «Воровства» на изготовленный ключ (Abyssal Vault Key)."]
+          "Для ограбления нижних этажей (Lower Floors) экипируйте ключ Архивариуса (Ivory Athenaeum Key). Позже, чтобы открыть дверь хранилища, замените его в том же слоте «Воровства» на изготовленный ключ (Abyssal Vault Key).", ivoryFix]
       ],
       links: [["Pointy Preparation", "quests", "MQ1"], ["Fishin’ for Trouble", "quests", "MQ2"],
         ["Boarish Bonfire", "quests", "MQ3"], ["Sand in the Wind", "quests", "MQ9"], ["Затонувшая башня", "quests", "MQ17"],
@@ -108,7 +112,7 @@ const wikiEditorial = (() => {
         ["The Ivory Athenaeum", "quests", "MQ12"], ["Все задания", "quests"]],
       sources: [launchPatch, dataSource, ["Этапы The Sunken Tower", "https://melvor2.wiki/w/The_Sunken_Tower/"],
         ["Разбор подготовки к Затонувшей башне", "https://melvoridle2guide.com/quests/the-sunken-tower/"],
-        patch118, ["Рецепты и снаряжение The Ivory Athenaeum: скриншоты 0.11.8", "https://allthings.how/melvor-idle-2-ivory-athenaeum/#making-the-three-ivory-athenaeum-robes"]]
+        patch118, patch119, ["Рецепты и снаряжение The Ivory Athenaeum: скриншоты 0.11.8", "https://allthings.how/melvor-idle-2-ivory-athenaeum/#making-the-three-ivory-athenaeum-robes"]]
     },
     mastery: {
       name: "Гильдии мастерства",
@@ -248,9 +252,29 @@ const wikiEditorial = (() => {
         ["Сапоги шахтёра", "items", "MinersBoots"]],
       sources: [patch118, ["Данные рецептов и заданий из сборки Steam 27079290", "https://github.com/melvor2wiki/melvor2wiki.github.io/blob/main/release/game-27079290.zip"]]
     },
+    "patch-0-11-9": {
+      name: "Патч 0.11.9-alpha: ещё 50 ячеек банка и журнал питомцев",
+      subtitle: "Разбор обновления Melvor Idle 2 от 16 декабря 2026: расширение банка, шансы в виде дробей и исправления рыбалки и заданий.",
+      sections: [
+        ["Оставьте первую банковскую коробку",
+          "Из запертого банковского сундука (Locked Bank Chest) можно добыть Bank Box. Первую коробку не продавайте: в магазине она даёт одноразовое расширение банка на 50 ячеек. Лишние коробки после покупки можно продать."],
+        ["Где посмотреть, когда нашли питомца",
+          "Для питомцев, найденных после патча, журнал запоминает уровень и опыт навыка, время его тренировки и возраст персонажа на тот момент. Для боевых питомцев вместо времени навыка показывается время в бою. У старых находок эти сведения не появятся."],
+        ["Как читать шансы и надевать припасы",
+          "В настройках интерфейса включите дроби вместо процентов, если так удобнее сравнивать редкую добычу. Формат вывода не меняет вероятность. Кнопка Qty позволяет ввести количество боеприпасов или расходников при экипировке."],
+        ["Какие данные изменились",
+          "Древни чаще роняют семена деревьев, но новые точные шансы не объявлены. Баночные бабочки тратятся с вероятностью 25% вместо 100%, а бутерброд с лобстером продаётся за 225 золота вместо 160. Данные в каталоге получены из отдельного снимка и могут отставать от игры."],
+        ["Что починили в заданиях и рыбалке",
+          ivoryFix,
+          "В «Побеге из подземелья» (Dungeon Breakout) добавлено недостающее требование к Охоте. Характеристики наживки теперь применяются правильно. Разработчики также сообщают о снижении расхода видеопамяти примерно на 30%."],
+      ],
+      links: [["Все обновления", "guides", "updates"], ["Предыдущий патч", "guides", "patch-0-11-8"],
+        ["Сюжетные задания", "guides", "quests"], ["The Ivory Athenaeum", "quests", "MQ12"], ["Навык «Воровство»", "skills", "Thieving"]],
+      sources: [patch119]
+    },
     updates: {
       name: "Обновления Melvor Idle 2",
-      subtitle: "Патчи 0.11.8-alpha и 0.11.7-alpha, планы на мобильную версию и релиз 1.0 в 2027 году.",
+      subtitle: "Последний патч 0.11.9-alpha, прошлые версии и планы раннего доступа.",
       sections: [
         ["Как теперь смотреть характеристики предметов",
           "Удерживайте Shift, чтобы развернуть характеристики предмета. Клавиша Q переключает комплект для сравнения. Чтобы характеристики были видны постоянно, включите Always show Item Stats в настройках интерфейса."],
@@ -267,7 +291,7 @@ const wikiEditorial = (() => {
       ],
       links: [["Подготовка к бою", "guides", "combat"], ["Ловкость", "guides", "agility"], ["Зельеварение", "guides", "herblore"],
         ["Земледелие", "skills", "Farming"], ["Воровство", "skills", "Thieving"]],
-      sources: [patch118, roadmap, currentPatch, launchPatch, launch, publisher]
+      sources: [patch119, patch118, decemberRoadmap, roadmap, currentPatch, launchPatch, launch, publisher]
     }
   };
 
@@ -275,7 +299,7 @@ const wikiEditorial = (() => {
     ["Первые шаги", ["start", "combat", "quests"]],
     ["Развитие персонажа", ["progress", "mastery", "gold"]],
     ["Навыки раннего доступа", ["astrology", "herblore", "agility"]],
-    ["Версии игры", ["patch-0-11-8", "updates"]]
+    ["Версии игры", ["patch-0-11-9", "patch-0-11-8", "updates"]]
   ];
 
   const references = [
@@ -342,7 +366,7 @@ const wikiEditorial = (() => {
   const guideLink = (path, id) => link(path("guides", id), guides[id].name);
   const guideSummary = (path, id) => '<li>' + guideLink(path, id) + '<p>' + htmlEscape(guides[id].subtitle) + '</p></li>';
   const guideGroup = (path, ids) => '<ul class="guide-list">' + ids.map(id => guideSummary(path, id)).join("") + '</ul>';
-  const releaseDate = () => '<time datetime="' + release.date + '">' + release.displayDate + '</time>';
+  const releaseDate = (entry = release) => '<time datetime="' + entry.date + '">' + entry.displayDate + '</time>';
 
   function home(path) {
     return '<section class="wiki-cover"><div class="wiki-cover-copy"><h1>' + title + '</h1><p>' +
@@ -395,10 +419,14 @@ const wikiEditorial = (() => {
   function guideBody(path, id) {
     const {sections, comparison, links, sources} = guides[id];
     const sectionLink = (label, index) => link("#part-" + (index + 1), label);
-    const dated = id === release.guide ? '<p class="wiki-patch-date">' + releaseDate() + '</p>' : "";
+    const patch = [release, previousRelease].find(entry => entry.guide === id);
+    const dated = patch ? '<p class="wiki-patch-date">' + releaseDate(patch) + '</p>' : "";
     const history = id === "updates" ? '<section class="guide-section"><h2>Последний патч и планы</h2><p>' + releaseDate() +
       ': ' + guideLink(path, release.guide) + '.</p><p>В ' + link(roadmap[1], "ноябрьской дорожной карте") +
       ' разработчики наметили выход на iOS и Android на I квартал 2027 года, а релиз 1.0 на IV квартал. Это ориентиры, не обещанные сроки.</p>' +
+      '<p>По ' + link(decemberRoadmap[1], "сообщению от 14 декабря") +
+      ' следующим крупным навыком планируется Призыв (Summoning), прежде актов 3 и 4. Для Android уже есть внутренние сборки; публичного релиза пока нет.</p>' +
+      '<p>Предыдущий патч: ' + guideLink(path, previousRelease.guide) + '.</p>' +
       '<h2>Патч 0.11.7-alpha и старт раннего доступа</h2><p class="wiki-patch-date"><time datetime="2026-11-25">25 ноября 2026</time></p></section>' : "";
     return dated + history +
       '<nav class="guide-toc" aria-label="Содержание"><strong>Содержание</strong><ol>' +
