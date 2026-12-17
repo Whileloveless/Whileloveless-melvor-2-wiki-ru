@@ -249,3 +249,17 @@ test("Cooking's recipe stop condition counts completions in 0.11.8-alpha", async
   }
   assert.match(patch, /https:\/\/news\.melvoridle\.com\/game-update-v0-11-8-alpha\//);
 });
+
+test("Bank Box guide and card explain the chest requirements and one-time exchange", async () => {
+  const guide = await file("wiki/guides/patch-0-11-9/index.html");
+  const box = await file("wiki/items/BankBox/index.html");
+  const chest = "/wiki/article/ThievingRecipe~2FMelvorBase~3ALockedBankChest/";
+  await stat(path.join(siteRoot, chest, "index.html"));
+  assert.match(guide, /63-го уровня Воровства.*Столичный рынок.*Locked Bank Chest/);
+  assert.match(guide, /комплект навыка «Воровство».*Lockpick.*Bank Chest Key/);
+  assert.ok(guide.includes('href="' + base + '/wiki/items/BankBox/"'));
+  assert.ok(guide.includes('href="' + base + chest + '"'));
+  assert.match(box, /одноразовое расширение банка на 50 ячеек/);
+  assert.match(box, /Цена в карточке взята из снимка каталога/);
+  assert.ok(box.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+});

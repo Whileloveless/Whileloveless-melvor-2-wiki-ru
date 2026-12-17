@@ -7,6 +7,7 @@ const wikiEditorial = (() => {
   const patch118 = ["Официальные примечания к 0.11.8-alpha", "https://news.melvoridle.com/game-update-v0-11-8-alpha/"];
   const patch119 = ["Официальные примечания к 0.11.9-alpha", "https://news.melvoridle.com/game-update-v0-11-9-alpha/"];
   const decemberRoadmap = ["О планах на ближайшие обновления, 14 декабря", "https://news.melvoridle.com/what-weve-learned-so-far-in-early-access-and-whats-coming-next/"];
+  const bankBoxUse = "Первый банковский ящик (Bank Box) не продавайте: в магазине он даёт одноразовое расширение банка на 50 ячеек. Лишние ящики после покупки можно продать.";
   const ivoryFix = "В 0.11.9-alpha исправили зависание прогресса после первого шага The Ivory Athenaeum. Это не отменяет требования надеть три предмета в комплект навыка «Воровство».";
   const agilityShortcut = "Начиная с 0.11.8-alpha, в разделе «Ловкость» нажмите на панель с уровнем нужной техники: игра откроет место её тренировки.";
   const ravagerTask = "В 0.11.8-alpha в гильдии Атаки снова доступно задание: надеть амулет Dracolith Ravager. Просто изготовить амулет недостаточно: его нужно экипировать.";
@@ -256,8 +257,9 @@ const wikiEditorial = (() => {
       name: "Патч 0.11.9-alpha: ещё 50 ячеек банка и журнал питомцев",
       subtitle: "Разбор обновления Melvor Idle 2 от 16 декабря 2026: расширение банка, шансы в виде дробей и исправления рыбалки и заданий.",
       sections: [
-        ["Оставьте первую банковскую коробку",
-          "Из запертого банковского сундука (Locked Bank Chest) можно добыть Bank Box. Первую коробку не продавайте: в магазине она даёт одноразовое расширение банка на 50 ячеек. Лишние коробки после покупки можно продать."],
+        ["Где добыть Bank Box и как расширить банк",
+          "С 63-го уровня Воровства откройте «Столичный рынок» (Capital Marketplace) и выберите запертый банковский сундук (Locked Bank Chest). В комплект навыка «Воровство» экипируйте отмычку (Lockpick) или ключ от банка (Bank Chest Key). Нужен любой из двух предметов.",
+          bankBoxUse],
         ["Где посмотреть, когда нашли питомца",
           "Для питомцев, найденных после патча, журнал запоминает уровень и опыт навыка, время его тренировки и возраст персонажа на тот момент. Для боевых питомцев вместо времени навыка показывается время в бою. У старых находок эти сведения не появятся."],
         ["Как читать шансы и надевать припасы",
@@ -269,8 +271,11 @@ const wikiEditorial = (() => {
           "В «Побеге из подземелья» (Dungeon Breakout) добавлено недостающее требование к Охоте. Характеристики наживки теперь применяются правильно. Разработчики также сообщают о снижении расхода видеопамяти примерно на 30%."],
       ],
       links: [["Все обновления", "guides", "updates"], ["Предыдущий патч", "guides", "patch-0-11-8"],
-        ["Сюжетные задания", "guides", "quests"], ["The Ivory Athenaeum", "quests", "MQ12"], ["Навык «Воровство»", "skills", "Thieving"]],
-      sources: [patch119]
+        ["Сюжетные задания", "guides", "quests"], ["The Ivory Athenaeum", "quests", "MQ12"], ["Навык «Воровство»", "skills", "Thieving"],
+        ["Банковский ящик (Bank Box)", "items", "BankBox"],
+        ["Запертый банковский сундук", "article", "ThievingRecipe/MelvorBase:LockedBankChest"]],
+      sources: [patch119, ["Место и требования сундука: игровые данные", "https://melvoridle2guide.com/skills/thieving/#where-to-get-a-bank-box"],
+        ["Карточка Locked Bank Chest", "https://wikily.gg/melvor-idle-2/thieving/locked-bank-chest"]]
     },
     updates: {
       name: "Обновления Melvor Idle 2",
@@ -312,6 +317,9 @@ const wikiEditorial = (() => {
   ];
 
   const articleNotes = {
+    "Item/MelvorBase:BankBox": ["Первый банковский ящик: +50 ячеек",
+      bankBoxUse + " Цена в карточке взята из снимка каталога и может отличаться от текущей игровой.",
+      "Маршрут к сундуку в разборе 0.11.9-alpha", "patch-0-11-9"],
     "Skill/MelvorBase:Thieving": ["Задание гильдии Воровства в 0.11.8-alpha",
       minersBootsTask, "Официальное исправление в разборе патча", "patch-0-11-8"],
     "Item/MelvorBase:MinersBoots": ["Сапоги шахтёра: задание гильдии",
@@ -378,7 +386,7 @@ const wikiEditorial = (() => {
       '<p class="wiki-home-more">' + link(path("guides"), "Все руководства") + '</p></section>' +
       '<section class="wiki-home-section wiki-patch"><p class="wiki-patch-date">' + releaseDate() + '</p>' +
       '<h2>' + link(path("guides", release.guide), "Патч " + release.version) + '</h2>' +
-      '<p>Благословенные ядра дают очки молитвы, часть ранней добычи стала доступнее, а бой можно повторить прямо из истории.</p>' +
+      '<p>Первый Bank Box добавляет 50 ячеек банка, а журнал запоминает обстоятельства находки новых питомцев.</p>' +
       '<p class="wiki-home-more">' + link(path("guides", release.guide), "Что изменилось") + '</p></section></div>' +
       '<section class="wiki-home-section"><h2>Справочник</h2><ul class="wiki-reference">' +
       references.map(([group, label, copy]) => '<li>' + link(path(group), label) + '<p>' + copy + '</p></li>').join("") +
