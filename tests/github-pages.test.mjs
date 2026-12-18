@@ -263,3 +263,15 @@ test("Bank Box guide and card explain the chest requirements and one-time exchan
   assert.match(box, /Цена в карточке взята из снимка каталога/);
   assert.ok(box.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
 });
+
+test("fishing explains saved priority reset and localization stays separate from the patch number", async () => {
+  const skill = await file("wiki/skills/Fishing/index.html");
+  const latest = await file("wiki/guides/patch-0-11-9/index.html");
+  const updates = await file("wiki/guides/updates/index.html");
+  for (const html of [skill, latest]) {
+    assert.match(html, /сбрасывает приоритетное место рыбалки, если вы больше не выполняете его требования/);
+  }
+  assert.match(updates, /18 декабря разработчики .*добавили китайскую локализацию/);
+  assert.match(updates, /упрощённый и традиционный китайский/);
+  assert.match(latest, /<time datetime="2026-12-16">/);
+});

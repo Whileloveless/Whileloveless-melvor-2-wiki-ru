@@ -7,6 +7,8 @@ const wikiEditorial = (() => {
   const patch118 = ["Официальные примечания к 0.11.8-alpha", "https://news.melvoridle.com/game-update-v0-11-8-alpha/"];
   const patch119 = ["Официальные примечания к 0.11.9-alpha", "https://news.melvoridle.com/game-update-v0-11-9-alpha/"];
   const decemberRoadmap = ["О планах на ближайшие обновления, 14 декабря", "https://news.melvoridle.com/what-weve-learned-so-far-in-early-access-and-whats-coming-next/"];
+  const chineseLaunch = ["Официальный анонс китайской локализации", "https://news.melvoridle.com/simplified-traditional-chinese-is-now-available/"];
+  const priorityFishing = "С версии 0.11.9-alpha при загрузке сохранения игра сбрасывает приоритетное место рыбалки, если вы больше не выполняете его требования. Если выбор пропал, проверьте условия места и выберите его заново, когда они будут выполнены.";
   const bankBoxUse = "Первый банковский ящик (Bank Box) не продавайте: в магазине он даёт одноразовое расширение банка на 50 ячеек. Лишние ящики после покупки можно продать.";
   const ivoryFix = "В 0.11.9-alpha исправили зависание прогресса после первого шага The Ivory Athenaeum. Это не отменяет требования надеть три предмета в комплект навыка «Воровство».";
   const agilityShortcut = "Начиная с 0.11.8-alpha, в разделе «Ловкость» нажмите на панель с уровнем нужной техники: игра откроет место её тренировки.";
@@ -267,7 +269,7 @@ const wikiEditorial = (() => {
         ["Какие данные изменились",
           "Древни чаще роняют семена деревьев, но новые точные шансы не объявлены. Баночные бабочки тратятся с вероятностью 25% вместо 100%, а бутерброд с лобстером продаётся за 225 золота вместо 160. Данные в каталоге получены из отдельного снимка и могут отставать от игры."],
         ["Что починили в заданиях и рыбалке",
-          ivoryFix,
+          ivoryFix, priorityFishing,
           "В «Побеге из подземелья» (Dungeon Breakout) добавлено недостающее требование к Охоте. Характеристики наживки теперь применяются правильно. Разработчики также сообщают о снижении расхода видеопамяти примерно на 30%."],
       ],
       links: [["Все обновления", "guides", "updates"], ["Предыдущий патч", "guides", "patch-0-11-8"],
@@ -296,7 +298,7 @@ const wikiEditorial = (() => {
       ],
       links: [["Подготовка к бою", "guides", "combat"], ["Ловкость", "guides", "agility"], ["Зельеварение", "guides", "herblore"],
         ["Земледелие", "skills", "Farming"], ["Воровство", "skills", "Thieving"]],
-      sources: [patch119, patch118, decemberRoadmap, roadmap, currentPatch, launchPatch, launch, publisher]
+      sources: [chineseLaunch, patch119, patch118, decemberRoadmap, roadmap, currentPatch, launchPatch, launch, publisher]
     }
   };
 
@@ -317,6 +319,8 @@ const wikiEditorial = (() => {
   ];
 
   const articleNotes = {
+    "Skill/MelvorBase:Fishing": ["Куда пропало приоритетное место рыбалки", priorityFishing,
+      "Разбор патча 0.11.9-alpha", "patch-0-11-9"],
     "Item/MelvorBase:BankBox": ["Первый банковский ящик: +50 ячеек",
       bankBoxUse + " Цена в карточке взята из снимка каталога и может отличаться от текущей игровой.",
       "Маршрут к сундуку в разборе 0.11.9-alpha", "patch-0-11-9"],
@@ -430,7 +434,9 @@ const wikiEditorial = (() => {
     const patch = [release, previousRelease].find(entry => entry.guide === id);
     const dated = patch ? '<p class="wiki-patch-date">' + releaseDate(patch) + '</p>' : "";
     const history = id === "updates" ? '<section class="guide-section"><h2>Последний патч и планы</h2><p>' + releaseDate() +
-      ': ' + guideLink(path, release.guide) + '.</p><p>В ' + link(roadmap[1], "ноябрьской дорожной карте") +
+      ': ' + guideLink(path, release.guide) + '.</p><p>18 декабря разработчики ' +
+      link(chineseLaunch[1], "добавили китайскую локализацию") +
+      ': упрощённый и традиционный китайский можно включить в настройках игры. Это отдельный анонс локализации.</p><p>В ' + link(roadmap[1], "ноябрьской дорожной карте") +
       ' разработчики наметили выход на iOS и Android на I квартал 2027 года, а релиз 1.0 на IV квартал. Это ориентиры, не обещанные сроки.</p>' +
       '<p>По ' + link(decemberRoadmap[1], "сообщению от 14 декабря") +
       ' следующим крупным навыком планируется Призыв (Summoning), прежде актов 3 и 4. Для Android уже есть внутренние сборки; публичного релиза пока нет.</p>' +
