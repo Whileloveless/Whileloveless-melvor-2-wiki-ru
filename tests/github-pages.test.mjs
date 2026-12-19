@@ -275,3 +275,12 @@ test("fishing explains saved priority reset and localization stays separate from
   assert.match(updates, /упрощённый и традиционный китайский/);
   assert.match(latest, /<time datetime="2026-12-16">/);
 });
+
+await test("combat guide distinguishes dungeon rewards from normal enemy loot", async () => {
+  const combat = await file("wiki/guides/combat/index.html");
+  const latest = await file("wiki/guides/patch-0-11-9/index.html");
+  const note = "Обычная добыча монстра не выпадает из него в подземелье";
+  assert.ok(combat.includes(note), "the combat guide must explain that normal monster loot is absent inside dungeons");
+  assert.ok(latest.includes(note), "the patch guide must distinguish normal loot and dungeon rewards");
+  assert.ok(combat.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+});
