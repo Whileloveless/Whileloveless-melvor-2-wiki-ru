@@ -284,3 +284,26 @@ await test("combat guide distinguishes dungeon rewards from normal enemy loot", 
   assert.ok(latest.includes(note), "the patch guide must distinguish normal loot and dungeon rewards");
   assert.ok(combat.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
 });
+
+test("Misty Thicket monsters have corrected Russian names and retained English search names", async () => {
+  const packed = async fileName => JSON.parse(gunzipSync(await readFile(path.join(siteRoot, fileName))));
+  const index = await packed("article-index.json.gz");
+  const cases = [
+    ["SpiritStag", "Spirit Stag", "Призрачный олень", "Информация о призрачном олене", "Ствол Духа", "Информация о Spirit Stag"],
+    ["WillOWisp", "Will O Wisp", "Блуждающий огонёк", "Информация о блуждающем огоньке", "О, Уилл, Wisp", "Будет ли Wisp информация"],
+  ];
+  for (const [slug, english, russian, label, oldName, oldLabel] of cases) {
+    const id = "Enemy/MelvorBase:" + slug;
+    const [ru, en, , pack] = index[id];
+    assert.equal(ru, russian, slug + " search title");
+    assert.equal(en, english, slug + " English search alias");
+    const archive = await packed("article-" + String(pack).padStart(3, "0") + ".json.gz");
+    const page = await file("wiki/monsters/" + slug + "/index.html");
+    assert.ok(page.includes("<h1>" + russian + "</h1>"));
+    for (const html of [page, archive[id][0]]) {
+      assert.ok(html.includes('alt="' + russian + '"'), slug + " image label");
+      assert.ok(html.includes('aria-label="' + label + '"'), slug + " accessibility label");
+      assert.ok(!html.includes(oldName) && !html.includes(oldLabel), slug + " stale translation");
+    }
+  }
+});
