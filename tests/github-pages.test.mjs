@@ -307,3 +307,23 @@ test("Misty Thicket monsters have corrected Russian names and retained English s
     }
   }
 });
+
+test("0.11.9-alpha equipment and Hunting notes appear on the corresponding cards", async () => {
+  const cases = [
+    ["items/WakingHelmet", "Защита после 0.11.9-alpha", "187 единиц защиты от обычного урона"],
+    ["items/TreantNecklace", "Бонус атаки после 0.11.9-alpha", "+2 к атаке сосредоточенными заклинаниями (Focused Attack)"],
+    ["quests/MQ6", "Требование к Охоте после 0.11.9-alpha", "Разработчики не указали уровень в патчноуте"],
+  ];
+  const guide = await file("wiki/guides/patch-0-11-9/index.html");
+  assert.ok(guide.includes('id="part-4">Какие данные изменились'));
+  assert.ok(guide.includes('id="part-5">Что починили в заданиях и рыбалке'));
+  assert.ok(guide.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+  for (const [route, heading, detail] of cases) {
+    const page = await file("wiki/" + route + "/index.html");
+    const note = page.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+    assert.ok(note?.includes("<h2>" + heading + "</h2>"), route + " versioned note");
+    assert.ok(note.includes(detail), route + " confirmed patch detail");
+    assert.ok(note.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+    assert.ok(guide.includes('href="' + base + "/wiki/" + route + '/"'));
+  }
+});
