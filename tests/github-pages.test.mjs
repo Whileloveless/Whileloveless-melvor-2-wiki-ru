@@ -327,3 +327,19 @@ test("0.11.9-alpha equipment and Hunting notes appear on the corresponding cards
     assert.ok(guide.includes('href="' + base + "/wiki/" + route + '/"'));
   }
 });
+
+test("0.11.9-alpha non-combat item changes are visible beside older data", async () => {
+  const cases = [
+    ["CeedyrKnife", "+10% к количеству расходников для работы со зверями (Beast Consumable Quantity)"],
+    ["LobsterSandwich", "225 золота вместо 160"],
+  ];
+  const guide = await file("wiki/guides/patch-0-11-9/index.html");
+  assert.ok(guide.includes('id="part-4">Какие данные изменились'));
+  for (const [slug, detail] of cases) {
+    const page = await file("wiki/items/" + slug + "/index.html");
+    const note = page.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+    assert.ok(note?.includes(detail), slug + " current patch detail");
+    assert.ok(note.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+    assert.ok(guide.includes('href="' + base + "/wiki/items/" + slug + '/"'));
+  }
+});
