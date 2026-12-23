@@ -343,3 +343,19 @@ test("0.11.9-alpha non-combat item changes are visible beside older data", async
     assert.ok(guide.includes('href="' + base + "/wiki/items/" + slug + '/"'));
   }
 });
+
+
+test("bank controls are documented in the beginner and current patch guides", async () => {
+  const start = await file("wiki/guides/start/index.html");
+  const patch = await file("wiki/guides/patch-0-11-9/index.html");
+  for (const html of [start, patch]) {
+    assert.match(html, /Sell All But 1/);
+    assert.match(html, /по одному экземпляру выбранных предметов/);
+    assert.match(html, /не захватывает предметы, скрытые поиском/);
+    assert.match(html, /не более 50 вкладок; это не число ячеек/);
+    assert.match(html, /Имена вкладок должны быть уникальны/);
+    assert.ok(html.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+  }
+  assert.ok(start.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+  assert.ok(patch.includes('id="part-6">Почему в подземелье не падает обычная добыча'));
+});
