@@ -359,3 +359,46 @@ test("bank controls are documented in the beginner and current patch guides", as
   assert.ok(start.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
   assert.ok(patch.includes('id="part-6">Почему в подземелье не падает обычная добыча'));
 });
+
+test("butterfly jars have accurate Russian titles and English search names", async () => {
+  const packed = async fileName => JSON.parse(gunzipSync(await readFile(path.join(siteRoot, fileName))));
+  const index = await packed("article-index.json.gz");
+  const cases = [
+    ["GreenButterflyinaJar", "Green Butterfly in a Jar", "Зелёная бабочка в банке", "Информация о зелёной бабочке в банке"],
+    ["SkullButterflyinaJar", "Skull Butterfly in a Jar", "Бабочка-череп в банке", "Бабочка-череп в банке (недоступная ссылка)"],
+    ["GhostlyButterflyinaJar", "Ghostly Butterfly in a Jar", "Призрачная бабочка в банке", "Информация о призрачной бабочке в банке"],
+    ["CrescentButterflyinaJar", "Crescent Butterfly in a Jar", "Бабочка-полумесяц в банке", "Информация о бабочке-полумесяце в банке"],
+    ["ToxicButterflyinaJar", "Toxic Butterfly in a Jar", "Ядовитая бабочка в банке", "Информация о ядовитой бабочке в банке"],
+    ["GlowingCrescentButterflyinaJarCollectable", "Glowing Crescent Butterfly in a Jar (c)", "Светящаяся бабочка-полумесяц в банке (c)", "Информация о светящейся бабочке-полумесяце в банке (c)"],
+  ];
+  for (const [slug, english, russian, label] of cases) {
+    const id = "Item/MelvorBase:" + slug;
+    const [ru, en, , pack] = index[id];
+    assert.equal(ru, russian, slug + " search title");
+    assert.equal(en, english, slug + " English search alias");
+    const archive = await packed("article-" + String(pack).padStart(3, "0") + ".json.gz");
+    const page = await file("wiki/items/" + slug + "/index.html");
+    assert.ok(page.includes("<h1>" + russian + "</h1>"));
+    for (const html of [page, archive[id][0]]) {
+      assert.ok(html.includes('alt="' + russian + '"'), slug + " image label");
+      assert.ok(html.includes('aria-label="' + label + '"'), slug + " accessibility label");
+    }
+  }
+});
+
+test("0.11.9-alpha consumption note is limited to the four butterfly toolbelt items", async () => {
+  const guide = await file("wiki/guides/patch-0-11-9/index.html");
+  assert.ok(guide.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+  for (const slug of ["GreenButterflyinaJar", "SkullButterflyinaJar", "GhostlyButterflyinaJar", "CrescentButterflyinaJar"]) {
+    const page = await file("wiki/items/" + slug + "/index.html");
+    const note = page.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+    assert.ok(note?.includes("25% вместо 100%"), slug + " consumption probability");
+    assert.ok(note.includes("не шанс добычи"));
+    assert.ok(note.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+    assert.ok(guide.includes('href="' + base + "/wiki/items/" + slug + '/"'));
+  }
+  for (const slug of ["ToxicButterflyinaJar", "GlowingCrescentButterflyinaJarCollectable"]) {
+    const page = await file("wiki/items/" + slug + "/index.html");
+    assert.doesNotMatch(page, /25% вместо 100%/);
+  }
+});
