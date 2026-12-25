@@ -24,6 +24,13 @@ def _translate(value):
 def fix_article_archive(raw):
     original = json.loads(gzip.decompress(raw))
     fixed = _translate(original)
+    # The Magic Evasion Charm stat was incorrectly linked to a Firemaking bonfire.
+    charm = fixed.get("Item/MelvorBase:MagicEvasionCharm")
+    if isinstance(charm, list) and charm and isinstance(charm[0], str):
+        charm[0] = charm[0].replace(
+            '+10% к рейтингу уклонения<a href="#/article/FiremakingBonfire%2FMelvorBase%3AMagic">Магический костёр</a>)',
+            '+10% к рейтингу уклонения (Магия)',
+        )
     if fixed == original:
         return raw
     data = json.dumps(fixed, ensure_ascii=False, separators=(",", ":")).encode("utf-8")

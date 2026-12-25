@@ -402,3 +402,39 @@ test("0.11.9-alpha consumption note is limited to the four butterfly toolbelt it
     assert.doesNotMatch(page, /25% вместо 100%/);
   }
 });
+
+test("Evasion Charms have matching Russian item and shop names and versioned consumption guidance", async () => {
+  const packed = async fileName => JSON.parse(gunzipSync(await readFile(path.join(siteRoot, fileName))));
+  const index = await packed("article-index.json.gz");
+  const cases = [
+    ["MeleeEvasionCharm", "Melee Evasion Charm", "Талисман уклонения (ближний бой)", "Информация о талисмане уклонения (ближний бой)"],
+    ["RangedEvasionCharm", "Ranged Evasion Charm", "Талисман уклонения (дальний бой)", "Информация о талисмане уклонения (дальний бой)"],
+    ["MagicEvasionCharm", "Magic Evasion Charm", "Талисман уклонения (магия)", "Информация о талисмане уклонения (магия)"],
+  ];
+  const guide = await file("wiki/guides/agility/index.html");
+  const patch = await file("wiki/guides/patch-0-11-9/index.html");
+  for (const [slug, english, russian, label] of cases) {
+    for (const type of ["Item", "ShopPurchase"]) {
+      const id = type + "/MelvorBase:" + slug;
+      const [ru, en, , pack] = index[id];
+      assert.equal(ru, russian, id + " search title");
+      assert.equal(en, english, id + " English alias");
+      const archive = await packed("article-" + String(pack).padStart(3, "0") + ".json.gz");
+      assert.ok(archive[id][0].includes('aria-label="' + label + '"'));
+    }
+    const card = await file("wiki/items/" + slug + "/index.html");
+    assert.ok(card.includes("<h1>" + russian + "</h1>"));
+    const note = card.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+    assert.ok(note?.includes("когда игрок использует другой стиль боя"));
+    assert.ok(note.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+    for (const html of [guide, patch]) {
+      assert.ok(html.includes('href="' + base + "/wiki/items/" + slug + '/"'));
+      assert.ok(html.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+    }
+  }
+  assert.ok(guide.includes("25 меток ловкости"));
+  assert.ok(guide.includes("сборка 26724394"));
+  const magic = await file("wiki/items/MagicEvasionCharm/index.html");
+  assert.ok(magic.includes("+10% к рейтингу уклонения (Магия)"));
+  assert.ok(!magic.includes("Магический костёр"), "incorrect bonfire hyperlink");
+});

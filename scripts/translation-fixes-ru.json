@@ -146,5 +146,41 @@
   "Skull Butterfly in a Jar information": [
     "Skull Butterfly in a Jar (недоступная ссылка)",
     "Бабочка-череп в банке (недоступная ссылка)"
+  ],
+  "Melee Evasion Charm": [
+    "Мели Эвасион Шарм",
+    "Талисман уклонения (ближний бой)"
+  ],
+  "Melee Evasion Charm information": [
+    "Melee Evasion Charm - информация о фильме",
+    "Информация о талисмане уклонения (ближний бой)"
+  ],
+  "Melee Evasion Charm · per purchase": [
+    "Melee Evasion Charm - за покупку",
+    "Талисман уклонения (ближний бой) · за покупку"
+  ],
+  "Ranged Evasion Charm": [
+    "Обаяние бегства Ranged Evasion Charm",
+    "Талисман уклонения (дальний бой)"
+  ],
+  "Ranged Evasion Charm information": [
+    "Обаятельный Ranged Evasion Charm",
+    "Информация о талисмане уклонения (дальний бой)"
+  ],
+  "Ranged Evasion Charm · per purchase": [
+    "Ranged Evasion Charm - покупателю",
+    "Талисман уклонения (дальний бой) · за покупку"
+  ],
+  "Magic Evasion Charm": [
+    "Волшебное очарование убегания",
+    "Талисман уклонения (магия)"
+  ],
+  "Magic Evasion Charm information": [
+    "Magic Evasion Charm информация",
+    "Информация о талисмане уклонения (магия)"
+  ],
+  "Magic Evasion Charm · per purchase": [
+    "Magic Evasion Charm - за покупку",
+    "Талисман уклонения (магия) · за покупку"
   ]
 }
