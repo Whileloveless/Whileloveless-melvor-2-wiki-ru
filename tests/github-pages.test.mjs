@@ -438,3 +438,35 @@ test("Evasion Charms have matching Russian item and shop names and versioned con
   assert.ok(magic.includes("+10% к рейтингу уклонения (Магия)"));
   assert.ok(!magic.includes("Магический костёр"), "incorrect bonfire hyperlink");
 });
+
+test("Silt Javelin names, source and effect agree with the bilingual catalog and patch guidance", async () => {
+  const packed = async fileName => JSON.parse(gunzipSync(await readFile(path.join(siteRoot, fileName))));
+  const index = await packed("article-index.json.gz");
+  for (const [id, ru, en] of [
+    ["Item/MelvorBase:SiltJavelin", "Илистый дротик", "Silt Javelin"],
+    ["Enemy/MelvorBase:SiltMosquito", "Илистый комар", "Silt Mosquito"],
+    ["DamageOverTimeEffect/MelvorBase:SiltBurns", "Иловые ожоги", "Silt Burns"],
+    ["CombatPassive/MelvorBase:SiltBurns", "Иловые ожоги", "Silt Burns"],
+  ]) {
+    assert.deepEqual(index[id].slice(0, 2), [ru, en]);
+  }
+  const item = await file("wiki/items/SiltJavelin/index.html");
+  const enemy = await file("wiki/monsters/SiltMosquito/index.html");
+  assert.ok(item.includes("<h1>Илистый дротик</h1>"));
+  assert.ok(enemy.includes("<h1>Илистый комар</h1>"));
+  for (const page of [item, enemy]) {
+    assert.ok(page.includes("Иловые ожоги"));
+    assert.ok(page.includes("Илистый дротик"));
+    assert.ok(page.includes("×35–70"));
+    assert.ok(page.includes("12,50%"));
+    assert.ok(page.includes("10 тиков, по одному каждые 0,4 с"));
+    assert.doesNotMatch(page, /Ильт Джавелин|Истленый комар|Истел Москито|Илт Бёрнс/);
+  }
+  const note = item.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+  assert.ok(note?.includes("ошибочную пометку"));
+  assert.ok(note.includes("точный расход"));
+  assert.ok(note.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+  const patch = await file("wiki/guides/patch-0-11-9/index.html");
+  assert.ok(patch.includes('href="' + base + '/wiki/items/SiltJavelin/"'));
+  assert.ok(patch.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+});
