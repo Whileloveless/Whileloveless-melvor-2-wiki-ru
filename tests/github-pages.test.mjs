@@ -470,3 +470,24 @@ test("Silt Javelin names, source and effect agree with the bilingual catalog and
   assert.ok(patch.includes('href="' + base + '/wiki/items/SiltJavelin/"'));
   assert.ok(patch.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
 });
+
+test("Agility guide distinguishes technique unlocks from the 0.11.9 obstacle fix", async () => {
+  const guide = await file("wiki/guides/agility/index.html");
+  const patch = await file("wiki/guides/patch-0-11-9/index.html");
+  for (const html of [guide, patch]) {
+    assert.ok(html.includes("Прыжки (Jumping) вместо балансирования (Balancing)"));
+    assert.ok(html.includes("не все препятствия"));
+    assert.ok(html.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+  }
+  assert.ok(guide.includes("сборка 26724394"));
+  assert.ok(guide.includes("Прыжки — 10"));
+  assert.ok(guide.includes("Балансирование — 55"));
+  for (const slug of ["Jumping", "Balancing"]) {
+    const route = "/wiki/article/AgilityTechnique~2FMelvorBase~3A" + slug + "/";
+    assert.ok(guide.includes('href="' + base + route + '"'));
+    const card = await file(route.slice(1) + "index.html");
+    const note = card.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+    assert.ok(note?.includes("Прыжки (Jumping) вместо балансирования (Balancing)"));
+    assert.ok(note.includes('href="' + base + '/wiki/guides/agility/"'));
+  }
+});
