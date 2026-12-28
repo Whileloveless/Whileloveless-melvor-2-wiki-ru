@@ -491,3 +491,20 @@ test("Agility guide distinguishes technique unlocks from the 0.11.9 obstacle fix
     assert.ok(note.includes('href="' + base + '/wiki/guides/agility/"'));
   }
 });
+
+test("Astrology distinguishes the constellation marker from blocked node status in 0.11.9", async () => {
+  const guide = await file("wiki/guides/astrology/index.html");
+  const patch = await file("wiki/guides/patch-0-11-9/index.html");
+  const skill = await file("wiki/skills/Astrology/index.html");
+  assert.ok(guide.includes("зелёная метка в списке созвездий"));
+  const note = skill.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+  for (const html of [guide, patch, note]) {
+    assert.ok(html?.includes("оранжевый значок узла"));
+    assert.ok(html.includes("знаний хватает, но не выполнено другое условие"));
+  }
+  for (const html of [guide, patch]) {
+    assert.ok(html.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+  }
+  assert.ok(patch.includes('href="' + base + '/wiki/guides/astrology/"'));
+  assert.ok(guide.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+});
