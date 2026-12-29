@@ -508,3 +508,21 @@ test("Astrology distinguishes the constellation marker from blocked node status 
   assert.ok(patch.includes('href="' + base + '/wiki/guides/astrology/"'));
   assert.ok(guide.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
 });
+
+test("Astral Rune cards distinguish the mastery fix from the older recipe data", async () => {
+  const skill = await file("wiki/skills/Runecrafting/index.html");
+  const item = await file("wiki/items/AstralRune/index.html");
+  const patch = await file("wiki/guides/patch-0-11-9/index.html");
+  for (const html of [skill, item]) {
+    const note = html.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+    assert.ok(note?.includes("учитываются в мастерстве рун (Rune Mastery)"));
+    assert.ok(note.includes("снимок Steam 26724394"));
+    assert.ok(note.includes("75-й уровень изготовления рун"));
+    assert.ok(note.includes("чистая эссенция и звёздная пыль"));
+    assert.ok(note.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+  }
+  assert.ok(patch.includes("учитываются в мастерстве рун (Rune Mastery)"));
+  assert.ok(patch.includes('href="' + base + '/wiki/items/AstralRune/"'));
+  assert.ok(patch.includes('href="' + base + '/wiki/skills/Runecrafting/"'));
+  assert.ok(patch.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+});
