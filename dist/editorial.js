@@ -16,6 +16,7 @@ const wikiEditorial = (() => {
   const siltJavelinNote = "В 0.11.9-alpha исправили ошибочную пометку «Расходуемый: нет» (Consumable: No) на илистом дротике. Это исправление отображения, а не объявление нового способа расходования. Патчноут не уточняет точный расход за атаку; проверьте его в актуальном клиенте.";
   const evasionCharmUse = "В 0.11.9-alpha исправили ошибку: талисманы уклонения из Ловкости больше не расходуются, когда игрок использует другой стиль боя. Это исправление расхода, а не новый бонус к уклонению.";
   const astralRuneMastery = "С версии 0.11.9-alpha астральные руны учитываются в мастерстве рун (Rune Mastery): разработчики исправили ошибку, при которой они не давали вклад в этот показатель. Для создания рун по каталогу (снимок Steam 26724394) нужен 75-й уровень изготовления рун, а также чистая эссенция и звёздная пыль. Сверьте рецепт в игре; патчноут не уточняет, пересчитывается ли ранее накопленный прогресс.";
+  const farmingWine = "В 0.11.9-alpha наведите курсор на показатель расхода вина (Wine) в разделе «Земледелие»: подсказка показывает оценку расхода вина по категориям. Автопосадка и автосбор оплачиваются отдельно; проверьте, какие действия включены и хватает ли вина и семян. На кнопках выбора теперь постоянно видны остатки семян и компоста. Патч также исправил попытки автопосадки при невыполненных требованиях. Точную стоимость конкретной автоматики сверяйте в игре.";
   const astrologyNodeStatus = "С версии 0.11.9-alpha оранжевый значок узла означает, что знаний хватает, но не выполнено другое условие. Откройте узел и проверьте его требования. Это отдельный индикатор на карте созвездия, а не зелёная метка в списке созвездий.";
   const agilityShortcut = "Начиная с 0.11.8-alpha, в разделе «Ловкость» нажмите на панель с уровнем нужной техники: игра откроет место её тренировки.";
   const agilityObstacleFix = "В 0.11.9-alpha на курсах, где требовалась ещё недоступная техника, исправленные препятствия используют Прыжки (Jumping) вместо балансирования (Balancing). Изменились не все препятствия. Если балансирование ещё закрыто, проверьте технику в описании препятствия и при необходимости тренируйте прыжки. Точный список исправленных препятствий в патчноуте не указан.";
@@ -302,6 +303,7 @@ const wikiEditorial = (() => {
         ["Исправление ранних препятствий ловкости", agilityObstacleFix],
         ["Почему узел астрологии отмечен оранжевым", astrologyNodeStatus],
         ["Астральные руны и мастерство рун", astralRuneMastery],
+        ["Как проверить расход вина в земледелии", farmingWine],
         ["Когда расходуются талисманы уклонения", evasionCharmUse],
         ["Исправление информации об илистом дротике", siltJavelinNote],
       ],
@@ -315,6 +317,7 @@ const wikiEditorial = (() => {
         ["Илистый дротик", "items", "SiltJavelin"],
         ["Ловкость", "guides", "agility"], ["Астрология", "guides", "astrology"],
         ["Астральная руна", "items", "AstralRune"], ["Изготовление рун", "skills", "Runecrafting"],
+        ["Земледелие", "skills", "Farming"], ["Вино (Wine)", "items", "Wine"],
         ["Зелёная бабочка в банке", "items", "GreenButterflyinaJar"],
         ["Бабочка-череп в банке", "items", "SkullButterflyinaJar"],
         ["Призрачная бабочка в банке", "items", "GhostlyButterflyinaJar"],
@@ -323,7 +326,8 @@ const wikiEditorial = (() => {
         ["Побег из подземелья (Dungeon Breakout)", "quests", "MQ6"],
         ["Запертый банковский сундук", "article", "ThievingRecipe/MelvorBase:LockedBankChest"], ["Подготовка к бою", "guides", "combat"]],
       sources: [patch119, ["Место и требования сундука: игровые данные", "https://melvoridle2guide.com/skills/thieving/#where-to-get-a-bank-box"],
-        ["Карточка Locked Bank Chest", "https://wikily.gg/melvor-idle-2/thieving/locked-bank-chest"]]
+        ["Карточка Locked Bank Chest", "https://wikily.gg/melvor-idle-2/thieving/locked-bank-chest"],
+        ["Как оплачиваются действия работников Farmhand (англ.)", "https://melvoridle2guide.com/skills/farming/#how-much-wine-farming-automation-costs"]]
     },
     updates: {
       name: "Обновления Melvor Idle 2",
@@ -375,6 +379,8 @@ const wikiEditorial = (() => {
     "Разбор патча 0.11.9-alpha", "patch-0-11-9"];
 
   const articleNotes = {
+    "Skill/MelvorBase:Farming": ["Расход вина в 0.11.9-alpha", farmingWine, "Разбор патча 0.11.9-alpha", "patch-0-11-9"],
+    "Item/MelvorBase:Wine": ["Расход вина в 0.11.9-alpha", farmingWine, "Разбор патча 0.11.9-alpha", "patch-0-11-9"],
     "Item/MelvorBase:AstralRune": astralRuneNote,
     "ArtisanRecipe/MelvorBase:AstralRune": astralRuneNote,
     "Skill/MelvorBase:Runecrafting": astralRuneNote,

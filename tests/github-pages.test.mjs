@@ -526,3 +526,22 @@ test("Astral Rune cards distinguish the mastery fix from the older recipe data",
   assert.ok(patch.includes('href="' + base + '/wiki/skills/Runecrafting/"'));
   assert.ok(patch.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
 });
+
+test("Farming and Wine explain the 0.11.9 automation estimate and separate paid actions", async () => {
+  const skill = await file("wiki/skills/Farming/index.html");
+  const wine = await file("wiki/items/Wine/index.html");
+  const patch = await file("wiki/guides/patch-0-11-9/index.html");
+  for (const html of [skill, wine]) {
+    const note = html.match(/<section class="wiki-article-note">.*?<\/section>/s)?.[0];
+    assert.ok(note?.includes("оценку расхода вина по категориям"));
+    assert.ok(note.includes("Автопосадка и автосбор оплачиваются отдельно"));
+    assert.ok(note.includes("остатки семян и компоста"));
+    assert.ok(note.includes('href="' + base + '/wiki/guides/patch-0-11-9/"'));
+  }
+  assert.ok(patch.includes("оценку расхода вина по категориям"));
+  assert.ok(patch.includes("Автопосадка и автосбор оплачиваются отдельно"));
+  assert.ok(patch.includes('href="' + base + '/wiki/skills/Farming/"'));
+  assert.ok(patch.includes('href="' + base + '/wiki/items/Wine/"'));
+  assert.ok(patch.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
+  assert.ok(patch.includes('href="https://melvoridle2guide.com/skills/farming/#how-much-wine-farming-automation-costs"'));
+});
