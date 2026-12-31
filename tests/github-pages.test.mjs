@@ -545,3 +545,32 @@ test("Farming and Wine explain the 0.11.9 automation estimate and separate paid 
   assert.ok(patch.includes('href="https://news.melvoridle.com/game-update-v0-11-9-alpha/"'));
   assert.ok(patch.includes('href="https://melvoridle2guide.com/skills/farming/#how-much-wine-farming-automation-costs"'));
 });
+
+test("Farmhand purchases have precise Russian names, requirements and bilingual search", async () => {
+  const index = JSON.parse(gunzipSync(await readFile(path.join(siteRoot, "article-index.json.gz"))));
+  const skill = await file("wiki/skills/Farming/index.html");
+  const shop = await file("wiki/article/EntityConfig~2FMelvorBase~3AShop/index.html");
+  const tiers = [["I", 5, 30, "150,000"], ["II", 30, 50, "750,000"], ["III", 50, 80, "5,000,000"], ["IV", 80, 99, "10,000,000"]];
+  for (const [i, [tier, level, limit, cost]] of tiers.entries()) {
+    const name = "Работник фермы " + tier;
+    const slug = "ShopPurchase~2FMelvorBase~3AFarmhand" + tier;
+    assert.deepEqual(index["ShopPurchase/MelvorBase:Farmhand" + tier].slice(0, 2), [name, "Farmhand " + tier]);
+    const html = await file("wiki/article/" + slug + "/index.html");
+    assert.ok(html.includes("<h1>" + name + "</h1>"));
+    assert.ok(html.includes('aria-label="Информация о работнике фермы ' + tier + '"'));
+    assert.ok(html.includes("Уровень " + level));
+    assert.ok(html.includes("уровень земледелия ниже " + limit));
+    assert.ok(html.includes("Для оплаты его работы используется вино."));
+    assert.ok(html.includes(cost));
+    if (i > 0) {
+      const previous = tiers[i - 1][0];
+      assert.ok(html.includes('href="' + base + '/wiki/article/ShopPurchase~2FMelvorBase~3AFarmhand' + previous + '/"'));
+      assert.ok(html.includes("Работник фермы " + previous + "</a>"));
+    }
+    for (const linked of [skill, shop]) {
+      assert.ok(linked.includes(name + "</a>"));
+      assert.ok(linked.includes('href="' + base + '/wiki/article/' + slug + '/"'));
+      assert.doesNotMatch(linked, /Фермерский я|Фармацевт II|Фармакологическая IV/);
+    }
+  }
+});

@@ -218,5 +218,53 @@
   ": 2% of the effect source's maximum hit per tick; 10 ticks, every 0.4 s; adds 1 stack(s), maximum 1;": [
     "2 % от максимального удара источника эффекта на клеща; 10 клещей, каждые 0,4 с; добавляет 1 стек(ы), максимум 1;",
     "2% от максимального удара источника эффекта за тик; 10 тиков, по одному каждые 0,4 с; добавляет 1 заряд, максимум 1;"
+  ],
+  "Farmhand I": [
+    "Фермерский я",
+    "Работник фермы I"
+  ],
+  "Farmhand I information": [
+    "Информация о Farmhand",
+    "Информация о работнике фермы I"
+  ],
+  "Hire a Farmhand I that unlocks automations for all Farming actions with a Farming Level requirement less than 30. Requires Wine as payment for their services.": [
+    "Наймите Farmhand I, который разблокирует автоматизацию для всех действий в сельском хозяйстве с требованием уровня фермерства менее 30. Вино необходимо в качестве оплаты за свои услуги.",
+    "Наймите работника фермы I: он откроет автоматизацию всех действий, для которых требуется уровень земледелия ниже 30. Для оплаты его работы используется вино."
+  ],
+  "Farmhand II": [
+    "Фармацевт II",
+    "Работник фермы II"
+  ],
+  "Farmhand II information": [
+    "Информация о Farmhand II",
+    "Информация о работнике фермы II"
+  ],
+  "Hire a Farmhand II that unlocks automations for all Farming actions with a Farming Level requirement less than 50. Requires Wine as payment for their services.": [
+    "Наймите Farmhand II, который разблокирует автоматизацию для всех действий в сельском хозяйстве с требованием уровня фермерства менее 50. Вино необходимо в качестве оплаты за свои услуги.",
+    "Наймите работника фермы II: он откроет автоматизацию всех действий, для которых требуется уровень земледелия ниже 50. Для оплаты его работы используется вино."
+  ],
+  "Farmhand III": [
+    "Фармацевт III",
+    "Работник фермы III"
+  ],
+  "Farmhand III information": [
+    "Информация о Farmhand III",
+    "Информация о работнике фермы III"
+  ],
+  "Hire a Farmhand III that unlocks automations for all Farming actions with a Farming Level requirement less than 80. Requires Wine as payment for their services.": [
+    "Наймите Farmhand III, который разблокирует автоматизацию для всех действий в сельском хозяйстве с требованием уровня фермерства менее 80. Вино необходимо в качестве оплаты за свои услуги.",
+    "Наймите работника фермы III: он откроет автоматизацию всех действий, для которых требуется уровень земледелия ниже 80. Для оплаты его работы используется вино."
+  ],
+  "Farmhand IV": [
+    "Фармакологическая IV",
+    "Работник фермы IV"
+  ],
+  "Farmhand IV information": [
+    "Информация о Farmhand IV",
+    "Информация о работнике фермы IV"
+  ],
+  "Hire a Farmhand IV that unlocks automations for all Farming actions with a Farming Level requirement less than 99. Requires Wine as payment for their services.": [
+    "Наймите Farmhand IV, который разблокирует автоматизацию для всех действий в сельском хозяйстве с требованием уровня фермерства менее 99. Вино необходимо в качестве оплаты за свои услуги.",
+    "Наймите работника фермы IV: он откроет автоматизацию всех действий, для которых требуется уровень земледелия ниже 99. Для оплаты его работы используется вино."
   ]
 }
